@@ -14,12 +14,10 @@ import java.lang.invoke.MethodType;
 import java.lang.reflect.Field;
 
 /**
- * Let It Walk로 조종하는 동안 Chromeware의 같은 키 동작을 막는다.
+ * Let It Walk로 조종하는 동안 Chromeware 팔 하드웨어 펼치기/접기(R)를 막는다.
+ * Let It Walk 잡기(R)와 같은 키라서 동시에 작동하는 것을 피하기 위해서다.
  *
- * <ul>
- *   <li>Chromeware 팔 하드웨어 펼치기/접기(R)와 Let It Walk 잡기(R)</li>
- *   <li>Chromeware 운영체제 발동(X)과 Let It Walk 상승(X)</li>
- * </ul>
+ * <p>운영체제(X)는 일부러 막지 않는다. 조종 중에도 사용할 수 있어야 한다.
  *
  * <p>Chromeware는 {@code ClientTickEvent.Post}에서 키를 읽으므로, 같은 틱의 {@code Pre}에서
  * 조종 중일 때 클릭을 비우고 눌림 상태를 해제하면 Chromeware는 키를 못 받는다.
@@ -33,7 +31,6 @@ public final class PilotKeyGuard {
     private static boolean resolved;
     private static MethodHandle pilotActive; // () -> boolean
     private static KeyMapping monowire;      // Chromeware: 팔 하드웨어 (R)
-    private static KeyMapping sandevistan;   // Chromeware: 운영체제 (X)
 
     private PilotKeyGuard() {
     }
@@ -43,7 +40,7 @@ public final class PilotKeyGuard {
         if (!resolved) {
             resolve();
         }
-        if (pilotActive == null || (monowire == null && sandevistan == null)) {
+        if (pilotActive == null || monowire == null) {
             return;
         }
         boolean piloting;
@@ -56,7 +53,6 @@ public final class PilotKeyGuard {
         }
         if (piloting) {
             swallow(monowire);
-            swallow(sandevistan);
         }
     }
 
@@ -89,15 +85,12 @@ public final class PilotKeyGuard {
             if (monowire == null) {
                 monowire = staticKey("com.chromeware.client.monowire.MonowireClient", "TOGGLE");
             }
-            if (sandevistan == null) {
-                sandevistan = staticKey("com.chromeware.client.cyberware.CyberwareMenuClient", "SANDEVISTAN");
-            }
-            if (monowire != null && sandevistan != null) {
+            if (monowire != null) {
                 resolved = true;
-                CompatMod.LOGGER.info("[{}] Let It Walk 조종 중 Chromeware R/X 키 보호 활성화", CompatMod.MOD_ID);
+                CompatMod.LOGGER.info("[{}] Let It Walk 조종 중 Chromeware R 키 보호 활성화", CompatMod.MOD_ID);
             }
         } catch (ReflectiveOperationException | LinkageError e) {
-            CompatMod.LOGGER.warn("[{}] Let It Walk/Chromeware 키 보호를 건너뜁니다 (버전이 다를 수 있음): {}",
+            CompatMod.LOGGER.warn("[{}] Let It Walk/Chromeware R 키 보호를 건너뜁니다 (버전이 다를 수 있음): {}",
                     CompatMod.MOD_ID, e.toString());
             resolved = true;
         }
