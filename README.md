@@ -37,6 +37,17 @@ gradle wrapper      # 처음 한 번 (gradlew 생성)
 - 두 모드를 리플렉션으로만 참조하므로 어느 한쪽이 없거나 버전이 달라도 안전하게 건너뜀
 - 컨트롤 화면에서는 같은 키라서 빨간색 겹침 표시가 계속 보이지만, 조종 중 실제 동작은 겹치지 않음
 
+### 기본 키 배치 (플레이어마다 최초 1회 자동 적용)
+키 설정은 각 플레이어의 `options.txt`에 저장되므로, 모드가 처음 실행될 때 아래 키가 **모드 원래 기본값 그대로일 때만** 바꿉니다.
+직접 바꿔둔 키는 건드리지 않고, 처리한 항목은 `config/compatmod-key-migrations.txt`에 기록해서 다시 되돌리지 않습니다.
+(다시 적용하려면 그 파일을 지우세요. 대상 모드가 없으면 기록하지 않고 나중에 다시 확인합니다.) (`KeyDefaults`)
+
+| 기능 | 원래 기본값 | 적용 값 |
+|---|---|---|
+| Chromeware 능력 휠 | V | C |
+| Let It Walk 상승 | X | B |
+| Legendary Survival Overhaul 신체 상태 | H | Home |
+
 ### Cinematic Interactions: Create
 - 이식된 익스텐도 그립을 손에 든 것과 같게 취급: 3x3 초과 기계식 조합기 벽, 먼 거리 조작 (`GripMixin`)
 - 핸드 크랭크 조작 시 허기 소모 면제 (`CrankMenuMixin`)
