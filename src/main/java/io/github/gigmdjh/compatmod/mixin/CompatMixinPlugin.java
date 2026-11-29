@@ -15,6 +15,7 @@ import java.util.Set;
  * <ul>
  *   <li>{@code chromeware.*}: Chromeware 필요</li>
  *   <li>{@code cinecreate.*}: Chromeware + Cinematic Interactions: Create 필요</li>
+ *   <li>{@code iris.*}: Iris 필요</li>
  * </ul>
  */
 public class CompatMixinPlugin implements IMixinConfigPlugin {
@@ -37,6 +38,9 @@ public class CompatMixinPlugin implements IMixinConfigPlugin {
         }
         if (rest.startsWith("cinecreate.")) {
             return present("chromeware") && present("cinecreate");
+        }
+        if (rest.startsWith("iris.")) {
+            return present("iris");
         }
         return true;
     }
