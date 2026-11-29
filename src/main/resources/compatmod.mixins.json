@@ -15,6 +15,7 @@
   "client": [
     "chromeware.CyberwareScreenMixin",
     "chromeware.NetrunningClientMixin",
+    "iris.IrisNightVisionMixin",
     "cinecreate.GripMixin"
   ]
 }
