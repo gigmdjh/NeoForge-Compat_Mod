@@ -31,6 +31,9 @@ gradle wrapper      # 처음 한 번 (gradlew 생성)
 
 - 이식 화면에서 왼팔 슬롯을 눌렀을 때 익스텐도 그립이 목록에 나오게 함 (`CyberwareScreenMixin`)
 
+### Chromeware 스캔 시야 최적화
+- `ScanVision`이 프레임마다 엔티티 전부에 대해 `Netrunning.usable(player)`를 다시 계산하던 것을 같은 틱 안에서 재사용 (`NetrunningClientMixin`, spark 렌더 스레드 약 1.6%)
+
 ### Chromeware + Let It Walk (키 겹침)
 - Let It Walk로 조종하는 동안 Chromeware의 R(팔 하드웨어)과 B(사이버웨어 메뉴) 입력을 무시 (`PilotKeyGuard`)
 - 운영체제(X)는 조종 중에도 사용 가능. Let It Walk 상승의 기본 키도 X라서, 상승 키를 B로 옮겨 쓰는 것을 전제로 함 (B는 위 보호로 조종 중 메뉴가 안 열림)
