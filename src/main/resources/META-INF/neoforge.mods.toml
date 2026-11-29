@@ -27,6 +27,13 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
+modId = "let_it_walk"
+type = "optional"
+versionRange = "[0.1.5,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
 modId = "cinecreate"
 type = "optional"
 versionRange = "[0.1.1,)"

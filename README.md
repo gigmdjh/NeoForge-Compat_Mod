@@ -29,6 +29,13 @@ gradle wrapper      # 처음 한 번 (gradlew 생성)
 - 익스텐도 그립(기계팔) 이식을 왼팔에도 허용 (`ArmImplantsMixin`)
 - 왼팔에 이식한 익스텐도 그립도 작동하고 도달 거리가 적용됨 (`ExtendoGripMixin`)
 
+- 이식 화면에서 왼팔 슬롯을 눌렀을 때 익스텐도 그립이 목록에 나오게 함 (`CyberwareScreenMixin`)
+
+### Chromeware + Let It Walk (키 겹침)
+- Let It Walk로 조종하는 동안 Chromeware의 R(팔 하드웨어)과 X(운영체제) 입력을 무시 (`PilotKeyGuard`)
+- 두 모드를 리플렉션으로만 참조하므로 어느 한쪽이 없거나 버전이 달라도 안전하게 건너뜀
+- 컨트롤 화면에서는 같은 키라서 빨간색 겹침 표시가 계속 보이지만, 실제 동작은 겹치지 않음
+
 ### Cinematic Interactions: Create
 - 이식된 익스텐도 그립을 손에 든 것과 같게 취급: 3x3 초과 기계식 조합기 벽, 먼 거리 조작 (`GripMixin`)
 - 핸드 크랭크 조작 시 허기 소모 면제 (`CrankMenuMixin`)

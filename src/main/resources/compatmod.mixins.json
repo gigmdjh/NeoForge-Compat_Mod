@@ -13,6 +13,7 @@
     "cinecreate.CrankMenuMixin"
   ],
   "client": [
+    "chromeware.CyberwareScreenMixin",
     "cinecreate.GripMixin"
   ]
 }
