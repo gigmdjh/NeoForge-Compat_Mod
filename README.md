@@ -32,10 +32,10 @@ gradle wrapper      # 처음 한 번 (gradlew 생성)
 - 이식 화면에서 왼팔 슬롯을 눌렀을 때 익스텐도 그립이 목록에 나오게 함 (`CyberwareScreenMixin`)
 
 ### Chromeware + Let It Walk (키 겹침)
-- Let It Walk로 조종하는 동안 Chromeware의 R(팔 하드웨어) 입력을 무시 (`PilotKeyGuard`)
-- 운영체제(X)는 조종 중에도 사용 가능 (Let It Walk 상승도 X라서 동시에 반응함)
+- Let It Walk로 조종하는 동안 Chromeware의 R(팔 하드웨어)과 B(사이버웨어 메뉴) 입력을 무시 (`PilotKeyGuard`)
+- 운영체제(X)는 조종 중에도 사용 가능. Let It Walk 상승의 기본 키도 X라서, 상승 키를 B로 옮겨 쓰는 것을 전제로 함 (B는 위 보호로 조종 중 메뉴가 안 열림)
 - 두 모드를 리플렉션으로만 참조하므로 어느 한쪽이 없거나 버전이 달라도 안전하게 건너뜀
-- 컨트롤 화면에서는 같은 키라서 빨간색 겹침 표시가 계속 보임. R은 실제 동작이 겹치지 않고, X는 조종 중 겹쳐서 동시에 반응함
+- 컨트롤 화면에서는 같은 키라서 빨간색 겹침 표시가 계속 보이지만, 조종 중 실제 동작은 겹치지 않음
 
 ### Cinematic Interactions: Create
 - 이식된 익스텐도 그립을 손에 든 것과 같게 취급: 3x3 초과 기계식 조합기 벽, 먼 거리 조작 (`GripMixin`)
