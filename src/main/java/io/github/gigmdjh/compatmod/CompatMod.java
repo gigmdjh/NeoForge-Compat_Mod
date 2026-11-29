@@ -1,8 +1,11 @@
 package io.github.gigmdjh.compatmod;
 
 import com.mojang.logging.LogUtils;
+import io.github.gigmdjh.compatmod.config.CompatClientConfig;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
+import net.neoforged.fml.ModLoadingContext;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.slf4j.Logger;
@@ -13,6 +16,11 @@ public class CompatMod {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public CompatMod(IEventBus modEventBus) {
+        ModLoadingContext.get().registerConfig(
+                ModConfig.Type.CLIENT,
+                CompatClientConfig.SPEC,
+                "compatmod-client.toml"
+        );
         modEventBus.addListener(this::commonSetup);
     }
 
