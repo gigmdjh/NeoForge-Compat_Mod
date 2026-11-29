@@ -1,0 +1,18 @@
+{
+  "required": false,
+  "package": "io.github.gigmdjh.compatmod.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "plugin": "io.github.gigmdjh.compatmod.mixin.CompatMixinPlugin",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "chromeware.ArmImplantsMixin",
+    "chromeware.ExtendoGripMixin",
+    "cinecreate.CrankMenuMixin"
+  ],
+  "client": [
+    "cinecreate.GripMixin"
+  ]
+}

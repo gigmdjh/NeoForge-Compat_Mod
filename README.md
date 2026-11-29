@@ -14,11 +14,31 @@
 
 ## 빌드
 
+Chromeware는 재배포가 금지된 라이선스("All Rights Reserved")라서 저장소에 넣지 않습니다.
+컴파일 전에 `libs/` 폴더를 만들고 `chromeware-1.3.0.jar`를 넣어주세요. (git에는 올라가지 않음)
+
 ```
 gradle wrapper      # 처음 한 번 (gradlew 생성)
 ./gradlew build
 ./gradlew runClient
 ```
+
+## 호환 처리 목록
+
+### Create: Chromeware (익스텐도 그립 이식)
+- 익스텐도 그립(기계팔) 이식을 왼팔에도 허용 (`ArmImplantsMixin`)
+- 왼팔에 이식한 익스텐도 그립도 작동하고 도달 거리가 적용됨 (`ExtendoGripMixin`)
+
+### Cinematic Interactions: Create
+- 이식된 익스텐도 그립을 손에 든 것과 같게 취급: 3x3 초과 기계식 조합기 벽, 먼 거리 조작 (`GripMixin`)
+- 핸드 크랭크 조작 시 허기 소모 면제 (`CrankMenuMixin`)
+
+각 믹스인은 대상 모드가 설치된 경우에만 적용됩니다 (`CompatMixinPlugin`).
+
+## 확인 필요 (게임에서 테스트 전)
+
+- 왼팔 이식 후 1인칭 팔 렌더링, 이식 화면(CyberwareScreen)의 슬롯 표시
+- 양팔 이식 시 도달 거리가 겹쳐서 적용되는지
 
 ## 구조
 

@@ -27,3 +27,6 @@ Thumbs.db
 # 로컬 설정 / 비밀값
 local.properties
 *.log
+
+# 호환 대상 모드 jar (재배포 금지 라이선스 포함)
+libs/
