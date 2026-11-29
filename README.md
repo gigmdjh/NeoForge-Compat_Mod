@@ -41,6 +41,7 @@ gradle wrapper      # 처음 한 번 (gradlew 생성)
 `data/compatmod/recipe/`에 Create 믹서(basin) 조합법 추가. Create와 LSO가 모두 있을 때만 로드됨 (`neoforge:mod_loaded`).
 - 태양 양치 씨앗: 태양 양치 잎 + 밀 씨앗 → 씨앗 2 (가열 필요)
 - 얼음 양치 씨앗: 얼음 양치 잎 + 밀 씨앗 → 씨앗 2
+- 얼음 양치 씨앗 (Frostworks 크라이오 주입기): 얼음 양치 잎 + 냉기 가스 250mB → 씨앗 3 (`frostworks:infusing`, Frostworks와 LSO가 있을 때만 로드)
 - 물 식물 씨앗: 켈프 + 밀 씨앗 → 씨앗 2
 - 따뜻한 실(가열) / 차가운 실: 실 + 해당 양치 잎
 - 재료 구성은 임의 설정이므로 밸런스에 맞게 json만 고치면 됨
