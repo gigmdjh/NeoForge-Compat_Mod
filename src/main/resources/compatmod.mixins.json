@@ -17,7 +17,8 @@
     "chromeware.thirst.LashThirstMixin",
     "chromeware.thirst.ReleaseThirstMixin",
     "chromeware.thirst.GunThirstMixin",
-    "chromeware.thirst.RestoreHungerThirstMixin"
+    "chromeware.thirst.RestoreHungerThirstMixin",
+    "chromeware.LegSlotsMixin"
   ],
   "client": [
     "chromeware.CyberwareScreenMixin",
