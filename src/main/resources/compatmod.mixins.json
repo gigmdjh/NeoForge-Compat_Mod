@@ -18,13 +18,17 @@
     "chromeware.thirst.ReleaseThirstMixin",
     "chromeware.thirst.GunThirstMixin",
     "chromeware.thirst.RestoreHungerThirstMixin",
-    "chromeware.LegSlotsMixin"
+    "chromeware.LegSlotsMixin",
+    "chromeware.capri.CapriNetrunningMixin",
+    "chromeware.capri.CapriHumanityMixin"
   ],
   "client": [
     "chromeware.CyberwareScreenMixin",
     "chromeware.NetrunningClientMixin",
     "iris.IrisNightVisionMixin",
     "cinecreate.GripMixin",
-    "mca.ColorBlindnessOpticsMixin"
+    "mca.ColorBlindnessOpticsMixin",
+    "chromeware.capri.CapriScannerMixin",
+    "chromeware.capri.CapriScanModeMixin"
   ]
 }

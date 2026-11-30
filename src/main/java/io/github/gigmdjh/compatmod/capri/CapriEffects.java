@@ -1,0 +1,63 @@
+package io.github.gigmdjh.compatmod.capri;
+
+import io.github.gigmdjh.compatmod.CompatMod;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
+
+/** 카프리 칩의 분홍색 전기 이펙트와 과부하 사망 */
+public final class CapriEffects {
+    private static final ResourceKey<DamageType> OVERLOAD = ResourceKey.create(Registries.DAMAGE_TYPE,
+            ResourceLocation.fromNamespaceAndPath(CompatMod.MOD_ID, "capri_overload"));
+    private static final DustParticleOptions PINK = new DustParticleOptions(new Vector3f(1.0f, 0.25f, 0.72f), 1.4f);
+
+    private CapriEffects() {
+    }
+
+    /** 플레이어 주변에 분홍색 전기 아크를 그린다. */
+    public static void arcs(ServerLevel level, Vec3 center, int count) {
+        var random = level.random;
+        for (int a = 0; a < count; a++) {
+            Vec3 pos = center;
+            Vec3 dir = new Vec3(random.nextGaussian(), random.nextGaussian() * 0.6, random.nextGaussian()).normalize();
+            for (int s = 0; s < 8; s++) {
+                level.sendParticles(PINK, pos.x, pos.y, pos.z, 2, 0.02, 0.02, 0.02, 0.0);
+                if (s % 3 == 0) {
+                    level.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.x, pos.y, pos.z, 1, 0.05, 0.05, 0.05, 0.0);
+                }
+                Vec3 jitter = new Vec3(random.nextGaussian(), random.nextGaussian(), random.nextGaussian()).scale(0.35);
+                dir = dir.add(jitter).normalize();
+                pos = pos.add(dir.scale(0.28));
+            }
+        }
+    }
+
+    /** 칩이 받아들여졌을 때의 가벼운 전기 효과 */
+    public static void accepted(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        arcs(level, player.position().add(0, 1.0, 0), 6);
+        level.playSound(null, player.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.8f, 1.6f);
+    }
+
+    /** 용량이 모자라 신경계가 과부하로 타버린다. 칩은 소모되지 않는다. */
+    public static void overload(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        arcs(level, player.position().add(0, 1.0, 0), 18);
+        level.playSound(null, player.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 0.7f, 1.4f);
+        var holder = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(OVERLOAD);
+        player.hurt(new DamageSource(holder), 1000.0f);
+        if (player.isAlive()) {
+            player.kill();
+        }
+    }
+}

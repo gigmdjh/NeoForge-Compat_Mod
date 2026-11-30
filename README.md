@@ -62,6 +62,14 @@ gradle wrapper      # 처음 한 번 (gradlew 생성)
 ### 한국어 번역 (`assets/<모드>/lang/ko_kr.json`)
 한국어가 없던 모드에 번역 추가: Chromeware, Cinematic Interactions, Cinematic Interactions: Create, Let It Walk, Create: Frostworks, Accessories. 나머지 모드는 jar가 있어야 추가할 수 있음.
 
+### 카프리 칩 (Chromeware 사이버덱, `capri/*`)
+`compatmod:capri_chip` 아이템 추가(크리에이티브 도구 탭, 텍스처는 제공받은 카프리 칩 이미지).
+- 사이버덱이 이식되어 있고 최대 사이버웨어 용량이 170 이상이면 우클릭 시 칩이 소모되어 장착됨
+- 용량이 모자라면 분홍색 전기 이펙트와 함께 과부하로 사망, 칩은 소모되지 않음
+- 장착 효과: 인간성 15% 영구 손실(빼면 복구), 퀵핵 인간성 소모 3배, 사이버덱 RAM 무제한, 업로드 시간 1/4, 사거리 4배(32 -> 128칸)
+- 칩을 꽂은 본인 화면에만 카프리 픽셀 이미지가 주변을 맴돔 (`CapriClient`)
+- 빼는 방법: 현재는 `/capri remove` (사이버덱 탭 목록에 넣는 UI는 화면 확인 후 추가 예정)
+
 ### Chromeware + Let It Walk (키 겹침)
 - Let It Walk로 조종하는 동안 Chromeware의 R(팔 하드웨어)과 B(사이버웨어 메뉴) 입력을 무시 (`PilotKeyGuard`)
 - 운영체제(X)는 조종 중에도 사용 가능. Let It Walk 상승의 기본 키도 X라서, 상승 키를 B로 옮겨 쓰는 것을 전제로 함 (B는 위 보호로 조종 중 메뉴가 안 열림)

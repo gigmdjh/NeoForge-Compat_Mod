@@ -14,6 +14,7 @@ public class CompatMod {
 
     public CompatMod(IEventBus modEventBus) {
         modEventBus.addListener(this::commonSetup);
+        io.github.gigmdjh.compatmod.capri.CapriSetup.register(modEventBus);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

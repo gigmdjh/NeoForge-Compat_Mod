@@ -1,0 +1,17 @@
+{
+  "item.compatmod.capri_chip": "카프리 칩",
+  "message.compatmod.capri.no_chromeware": "Chromeware가 필요합니다.",
+  "message.compatmod.capri.already": "이미 카프리 칩이 꽂혀 있습니다.",
+  "message.compatmod.capri.no_deck": "먼저 사이버덱을 이식해야 합니다.",
+  "message.compatmod.capri.installed": "카프리가 사이버덱을 장악했다.",
+  "message.compatmod.capri.removed": "카프리 칩을 뽑았습니다.",
+  "message.compatmod.capri.not_installed": "꽂혀 있는 카프리 칩이 없습니다.",
+  "death.attack.compatmod.capri_overload": "%1$s의 신경계가 카프리의 과부하에 타버렸다",
+  "tooltip.compatmod.capri_chip.requirement": "최대 사이버웨어 용량이 %s 이상이면 사용 시 소모되어 장착됩니다.",
+  "tooltip.compatmod.capri_chip.warning": "모자라면 전기 과부하로 사망합니다. 칩은 소모되지 않습니다.",
+  "tooltip.compatmod.capri_chip.humanity": "인간성 15% 영구 손실(꽂고 있는 동안), 퀵핵 인간성 소모 3배",
+  "tooltip.compatmod.capri_chip.ram": "사이버덱 RAM 무제한",
+  "tooltip.compatmod.capri_chip.upload": "업로드 시간 대폭 감소",
+  "tooltip.compatmod.capri_chip.range": "퀵핵 사거리 대폭 증가",
+  "tooltip.compatmod.capri_chip.remove": "/capri remove 로 뽑을 수 있습니다."
+}

@@ -1,0 +1,50 @@
+package io.github.gigmdjh.compatmod.mixin.chromeware.capri;
+
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.sugar.Local;
+import com.chromeware.netrunning.Quickhack;
+import io.github.gigmdjh.compatmod.capri.CapriState;
+import net.minecraft.world.entity.player.Player;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/** 카프리 칩: 사이버덱 RAM 무제한, 업로드 속도 대폭 감소(시간 1/4), 서버 쪽 사거리 4배(32 -> 128칸) */
+@Pseudo
+@Mixin(targets = "com.chromeware.netrunning.Netrunning", remap = false)
+public abstract class CapriNetrunningMixin {
+    private static final int UNLIMITED = 100_000;
+
+    @ModifyReturnValue(method = "maximum", at = @At("RETURN"), remap = false)
+    private static int compatmod$maxRam(int original, Player player) {
+        return CapriState.has(player) ? UNLIMITED : original;
+    }
+
+    @ModifyReturnValue(method = "available", at = @At("RETURN"), remap = false)
+    private static double compatmod$availableRam(double original, Player player) {
+        return CapriState.has(player) ? (double) UNLIMITED : original;
+    }
+
+    /** RAM을 쓰지 않고 항상 성공한다. */
+    @Inject(method = "spend", at = @At("HEAD"), cancellable = true, remap = false)
+    private static void compatmod$freeSpend(Player player, double amount, CallbackInfoReturnable<Boolean> cir) {
+        if (CapriState.has(player)) {
+            cir.setReturnValue(true);
+        }
+    }
+
+    @ModifyReturnValue(method = "uploadTicks", at = @At("RETURN"), remap = false)
+    private static int compatmod$fastUpload(int original, Player player, Quickhack hack) {
+        return CapriState.has(player) ? Math.max(1, original / 4) : original;
+    }
+
+    /** 서버의 사거리 검사(거리 제곱 1024 = 32칸)를 128칸(16384)으로 넓힌다. */
+    @ModifyExpressionValue(method = "targetAllowed",
+            at = @At(value = "CONSTANT", args = "doubleValue=1024.0"), remap = false)
+    private static double compatmod$range(double original, @Local(argsOnly = true) Player player) {
+        return CapriState.has(player) ? original * 16.0 : original;
+    }
+}
