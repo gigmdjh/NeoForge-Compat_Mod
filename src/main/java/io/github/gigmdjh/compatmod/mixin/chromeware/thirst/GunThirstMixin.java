@@ -15,7 +15,7 @@ public abstract class GunThirstMixin {
     @WrapOperation(method = "fired",
             at = @At(value = "INVOKE",
                     target = "Lnet/minecraft/world/entity/player/Player;causeFoodExhaustion(F)V"),
-            remap = false)
+            remap = false, require = 0)
     private static void compatmod$mirrorThirst(Player player, float amount, Operation<Void> original) {
         original.call(player, amount);
         ThirstSync.mirrorCost(player, amount);

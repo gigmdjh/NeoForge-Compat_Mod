@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(targets = "com.chromeware.cyberware.ImplantEffects", remap = false)
 public abstract class RestoreHungerThirstMixin {
-    @Inject(method = "restoreHunger", at = @At("TAIL"), remap = false)
+    @Inject(method = "restoreHunger", at = @At("TAIL"), remap = false, require = 0)
     private static void compatmod$restoreThirst(Player player, float fraction, CallbackInfo ci) {
         ThirstSync.mirrorRestore(player, fraction);
     }
