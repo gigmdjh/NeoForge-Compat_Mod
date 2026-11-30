@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:plates/steel"
+      }
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "key": {
+    "1": {
+      "item": "create:iron_sheet"
+    },
+    "2": {
+      "item": "create:polished_rose_quartz"
+    },
+    "3": {
+      "item": "create:electron_tube"
+    },
+    "4": {
+      "item": "create:precision_mechanism"
+    },
+    "5": {
+      "tag": "c:plates/steel"
+    },
+    "6": {
+      "item": "minecraft:emerald"
+    }
+  },
+  "pattern": [
+    "111",
+    "161",
+    "232",
+    "545",
+    "555"
+  ],
+  "result": {
+    "id": "compatmod:capri_chip",
+    "count": 1
+  },
+  "show_notification": true
+}
