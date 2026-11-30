@@ -48,9 +48,6 @@
   "mcacapitals.herald.event.trade_agreement_renewal_proposed.01": "%1$s와의 무역 협정 갱신이 제안되었다.",
   "mcacapitals.herald.event.trade_agreement_renewal_proposed.02": "궁정 기록에 %1$s와의 무역 협정 갱신 제안이 남았다.",
   "mcacapitals.herald.event.trade_agreement_renewal_proposed.03": "왕실 기록에 %1$s와의 무역 협정 갱신 제안이 등록되었다.",
-  "mcacapitals.herald.event.betrothed_agreement.01": "%3$s와(과) %4$s의 합의로 %1$s와(과) %2$s의 약혼이 성사되었다. 두 사람은 %5$s에서 가정을 꾸릴 예정이다.",
-  "mcacapitals.herald.event.betrothed_agreement.02": "궁정은 %3$s와(과) %4$s의 합의로 %1$s와(과) %2$s이(가) 약혼했으며, %5$s에서 함께 살게 된다고 확인했다.",
-  "mcacapitals.herald.event.betrothed_agreement.03": "왕실 기록에는 %3$s와(과) %4$s의 합의로 %1$s와(과) %2$s이(가) 약혼했고, %5$s에서 가정을 꾸릴 예정이라고 남았다.",
   "mcacapitals.herald.event.royal_marriage_completed.01": "%3$s와(과) %4$s을(를) 잇는 왕실 혼인이 성사되었다.",
   "mcacapitals.herald.event.royal_marriage_completed.02": "%3$s와(과) %4$s의 궁정이 왕실 혼인으로 하나가 되었다.",
   "mcacapitals.herald.event.royal_marriage_completed.03": "왕실 혼인이 공식적으로 %3$s와(과) %4$s을(를) 하나로 맺었다.",
@@ -65,5 +62,8 @@
   "mcacapitals.herald.event.unjust_war.03": "%1$s이(가) %2$s을(를) 상대로 부당한 전쟁을 시작했다는 사실이 알려졌고, 다른 모든 알려진 수도와의 관계가 악화되었다.",
   "mcacapitals.herald.event.truce_broken.01": "%1$s이(가) %2$s와의 휴전을 파기했다. 다른 수도 당국 %3$s곳이 이를 비난했다.",
   "mcacapitals.herald.event.truce_broken.02": "궁정 기록에 따르면 %1$s이(가) %2$s와의 휴전을 파기했고, 다른 수도 당국 %3$s곳이 이를 비난했다.",
-  "mcacapitals.herald.event.truce_broken.03": "%1$s이(가) %2$s와의 휴전을 파기했다는 소식이 궁정에 전해졌다. 다른 수도 당국 %3$s곳이 이를 비난했다."
+  "mcacapitals.herald.event.truce_broken.03": "%1$s이(가) %2$s와의 휴전을 파기했다는 소식이 궁정에 전해졌다. 다른 수도 당국 %3$s곳이 이를 비난했다.",
+  "mcacapitals.herald.event.betrothal_agreement.01": "%3$s와(과) %4$s의 합의로 %1$s와(과) %2$s의 약혼이 성사되었다. 두 사람은 %5$s에서 가정을 꾸릴 예정이다.",
+  "mcacapitals.herald.event.betrothal_agreement.02": "궁정은 %3$s와(과) %4$s의 합의로 %1$s와(과) %2$s이(가) 약혼했으며, %5$s에서 함께 살게 된다고 확인했다.",
+  "mcacapitals.herald.event.betrothal_agreement.03": "왕실 기록에는 %3$s와(과) %4$s의 합의로 %1$s와(과) %2$s이(가) 약혼했고, %5$s에서 가정을 꾸릴 예정이라고 남았다."
 }
