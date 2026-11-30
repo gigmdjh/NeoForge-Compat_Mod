@@ -4,11 +4,14 @@ import com.chromeware.cyberware.ImplantCategory;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Increases Chromeware's leg cyberware sockets from one to two.
- * Only the LEGS enum entry is changed; other categories keep their defaults.
+ * Increases Chromeware's leg cyberware sockets to two.
+ * The sockets() override is needed because Chromeware reads the category's
+ * configurable socket count at runtime, which can supersede the enum default.
  */
 @Pseudo
 @Mixin(targets = "com.chromeware.cyberware.ImplantCategory", remap = false)
@@ -23,7 +26,14 @@ public abstract class LegSlotsMixin {
             index = 4,
             remap = false
     )
-    private static int compatmod$twoLegSockets(int sockets) {
+    private static int compatmod$twoLegSocketsDefault(int sockets) {
         return 2;
+    }
+
+    @Inject(method = "sockets", at = @At("RETURN"), cancellable = true, remap = false)
+    private void compatmod$twoLegSockets(CallbackInfoReturnable<Integer> cir) {
+        if ((Object) this == ImplantCategory.LEGS) {
+            cir.setReturnValue(2);
+        }
     }
 }
