@@ -74,12 +74,6 @@ gradle wrapper      # 처음 한 번 (gradlew 생성)
 | Let It Walk 상승 | X | B |
 | Legendary Survival Overhaul 신체 상태 | H | Home |
 
-| 기능 | 원래 기본값 | 적용 값 |
-|---|---|---|
-| Chromeware 능력 휠 | V | C |
-| Let It Walk 상승 | X | B |
-| Legendary Survival Overhaul 신체 상태 | H | Home |
-
 ### Cinematic Interactions: Create
 - 이식된 익스텐도 그립을 손에 든 것과 같게 취급: 3x3 초과 기계식 조합기 벽, 먼 거리 조작 (`GripMixin`)
 - 핸드 크랭크 조작 시 허기 소모 면제 (`CrankMenuMixin`)
