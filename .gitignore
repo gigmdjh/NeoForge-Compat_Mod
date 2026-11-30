@@ -28,5 +28,6 @@ Thumbs.db
 local.properties
 *.log
 
-# 호환 대상 모드 jar (재배포 금지 라이선스 포함)
-libs/
+# 로컬에서만 참조하는 호환 대상 모드 JAR
+# 라이선스가 허용하지 않는 JAR은 GitHub에 업로드하지 않음
+libs/*.jar
