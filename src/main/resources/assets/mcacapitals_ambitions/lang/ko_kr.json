@@ -1,6 +1,6 @@
 {
-  "ambition.mcacapitals.trade_caravan_arrived": "무역 대상단이 도착했습니다: %s",
-  "gui.mcacapitals.previous": "이전",
-  "gui.mcacapitals.next": "다음",
-  "gui.mcacapitals.page": "%s / %s"
+  "mcacapitals.notification.trade_caravan_arrived": "%s에서 무역 대상단이 도착했습니다.",
+  "mcacapitals.book.previous": "이전",
+  "mcacapitals.book.next": "다음",
+  "mcacapitals.book.page_number": "%s / %s 페이지"
 }
