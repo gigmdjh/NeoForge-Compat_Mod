@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "legendarysurvivaloverhaul"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "mca:gold_ring"
+        }
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "legendarysurvivaloverhaul:sun_fern_leaf"
+    },
+    {
+      "item": "minecraft:iron_block"
+    },
+    {
+      "item": "mca:gold_ring"
+    }
+  ],
+  "result": {
+    "id": "legendarysurvivaloverhaul:thermal_resistance_ring",
+    "count": 1
+  }
+}

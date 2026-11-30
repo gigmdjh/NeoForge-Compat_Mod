@@ -22,6 +22,11 @@
     },
     {
       "item": "minecraft:wheat_seeds"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "minecraft:lava"
     }
   ],
   "results": [
