@@ -39,6 +39,16 @@ public final class CapriClient {
         return CapriState.has(player);
     }
 
+    /** 내 인벤토리에 카프리 칩 아이템이 있는지 (사이버덱 탭의 샤드 목록 표시용) */
+    public static boolean hasChipItem(LocalPlayer player) {
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            if (player.getInventory().getItem(i).is(CapriSetup.CAPRI_CHIP.get())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @SubscribeEvent
     public static void onRender(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) {

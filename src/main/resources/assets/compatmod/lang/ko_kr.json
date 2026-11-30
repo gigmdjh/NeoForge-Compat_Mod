@@ -9,9 +9,13 @@
   "death.attack.compatmod.capri_overload": "%1$s의 신경계가 카프리의 과부하에 타버렸다",
   "tooltip.compatmod.capri_chip.requirement": "최대 사이버웨어 용량이 %s 이상이면 사용 시 소모되어 장착됩니다.",
   "tooltip.compatmod.capri_chip.warning": "모자라면 전기 과부하로 사망합니다. 칩은 소모되지 않습니다.",
-  "tooltip.compatmod.capri_chip.humanity": "인간성 15% 영구 손실(꽂고 있는 동안), 퀵핵 인간성 소모 3배",
+  "tooltip.compatmod.capri_chip.humanity": "인간성 15% 영구 손실(꽂고 있는 동안), 퀵핵 인간성 소모 3배, 인간성 자연 회복 3배",
   "tooltip.compatmod.capri_chip.ram": "사이버덱 RAM 무제한",
   "tooltip.compatmod.capri_chip.upload": "업로드 시간 대폭 감소",
   "tooltip.compatmod.capri_chip.range": "퀵핵 사거리 대폭 증가",
-  "tooltip.compatmod.capri_chip.remove": "/capri remove 로 뽑을 수 있습니다."
+  "tooltip.compatmod.capri_chip.remove": "사이버덱 탭에서 누르거나 /capri remove 로 뽑습니다.",
+  "screen.compatmod.capri.installed": "장착됨",
+  "screen.compatmod.capri.insert": "꽂기",
+  "screen.compatmod.capri.hint_remove": "클릭하면 칩을 뺍니다.",
+  "screen.compatmod.capri.hint_insert": "클릭하면 칩을 꽂습니다."
 }

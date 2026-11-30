@@ -9,9 +9,13 @@
   "death.attack.compatmod.capri_overload": "%1$s's nervous system burned out under Capri's overload",
   "tooltip.compatmod.capri_chip.requirement": "Consumed on use when max cyberware capacity is %s or more.",
   "tooltip.compatmod.capri_chip.warning": "Below that, the overload kills you. The chip is not consumed.",
-  "tooltip.compatmod.capri_chip.humanity": "-15% Humanity (permanent while installed), quickhack Humanity loss x3",
+  "tooltip.compatmod.capri_chip.humanity": "-15% Humanity (permanent while installed), quickhack Humanity loss x3, natural Humanity recovery x3",
   "tooltip.compatmod.capri_chip.ram": "Cyberdeck RAM becomes unlimited.",
   "tooltip.compatmod.capri_chip.upload": "Greatly reduced upload time.",
   "tooltip.compatmod.capri_chip.range": "Greatly increased quickhack range.",
-  "tooltip.compatmod.capri_chip.remove": "Remove it with /capri remove."
+  "tooltip.compatmod.capri_chip.remove": "Pull it out from the Cyberdeck page or with /capri remove.",
+  "screen.compatmod.capri.installed": "Installed",
+  "screen.compatmod.capri.insert": "Insert",
+  "screen.compatmod.capri.hint_remove": "Click to pull the chip out.",
+  "screen.compatmod.capri.hint_insert": "Click to insert the chip."
 }

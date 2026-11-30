@@ -29,6 +29,8 @@
     "cinecreate.GripMixin",
     "mca.ColorBlindnessOpticsMixin",
     "chromeware.capri.CapriScannerMixin",
-    "chromeware.capri.CapriScanModeMixin"
+    "chromeware.capri.CapriScanModeMixin",
+    "chromeware.capri.CapriDeckPageMixin",
+    "chromeware.capri.CapriHackFxMixin"
   ]
 }
