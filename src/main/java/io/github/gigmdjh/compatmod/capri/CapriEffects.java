@@ -24,6 +24,14 @@ public final class CapriEffects {
     private CapriEffects() {
     }
 
+    /** 한 점에 분홍 전기 입자 하나를 찍는다. */
+    public static void spark(ServerLevel level, Vec3 pos) {
+        level.sendParticles(PINK, pos.x, pos.y, pos.z, 1, 0.0, 0.0, 0.0, 0.0);
+        if (level.random.nextInt(4) == 0) {
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.x, pos.y, pos.z, 1, 0.03, 0.03, 0.03, 0.0);
+        }
+    }
+
     /** 플레이어 주변에 분홍색 전기 아크를 그린다. */
     public static void arcs(ServerLevel level, Vec3 center, int count) {
         var random = level.random;
