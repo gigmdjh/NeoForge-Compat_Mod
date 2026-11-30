@@ -1,0 +1,475 @@
+{
+  "accessories.slot.tooltip.singular": "슬롯: ",
+  "accessories.slot.tooltip.plural": "슬롯: ",
+  "accessories.cosmetic_slot.tooltip.singular": "외형 슬롯: ",
+  "accessories.cosmetic_slot.tooltip.plural": "외형 슬롯: ",
+  "accessories.slot.any": "전체",
+  "accessories.slot.except": " 중 제외: ",
+  "accessories.tooltip.attributes.any": "장착 시:",
+  "accessories.tooltip.attributes.slot": "%s 장착 시:",
+  "accessories.tooltip.currently_equipped_in": "장착 위치: ",
+  "accessories.slot.hat": "모자",
+  "accessories.slot.face": "얼굴",
+  "accessories.slot.cape": "망토",
+  "accessories.slot.necklace": "목걸이",
+  "accessories.slot.back": "등",
+  "accessories.slot.hand": "손",
+  "accessories.slot.ring": "반지",
+  "accessories.slot.wrist": "손목",
+  "accessories.slot.belt": "허리띠",
+  "accessories.slot.anklet": "발찌",
+  "accessories.slot.shoes": "신발",
+  "accessories.slot.charm": "부적",
+  "accessories.slot.accessories.head": "머리",
+  "accessories.slot.accessories.chest": "가슴",
+  "accessories.slot.accessories.legs": "다리",
+  "accessories.slot.accessories.feet": "발",
+  "accessories.slot.accessories.animal_body": "몸통",
+  "accessories.slot_group.misc": "기타",
+  "accessories.slot_group.head": "머리",
+  "accessories.slot_group.chest": "가슴",
+  "accessories.slot_group.arm": "팔",
+  "accessories.slot_group.leg": "다리",
+  "accessories.slot_group.feet": "발",
+  "accessories.slot_group.unsorted": "미분류",
+  "accessories.key.category.accessories": "Accessories",
+  "argument.livingEntities.nonLiving": "이 명령어는 생물에게만 적용할 수 있지만, 지정한 선택자에 생물이 아닌 개체가 포함되어 있음",
+  "gamerule.accessories.keepAccessoryInventory": "장신구 인벤토리 유지",
+  "#comment": "아래는 설정 관련",
+  "accessories.key.open_accessories_screen": "장신구 화면 열기",
+  "accessories.slot.cosmetics.toggle.show": "외형 슬롯 표시",
+  "accessories.slot.cosmetics.toggle.hide": "외형 슬롯 숨기기",
+  "accessories.display.toggle.show": "장신구 표시",
+  "accessories.display.toggle.hide": "장신구 숨기기",
+  "accessories.lines.toggle.show": "모든 선 표시",
+  "accessories.lines.toggle.hide": "모든 선 숨기기",
+  "accessories.unused_slots.toggle.show": "미사용 슬롯 표시",
+  "accessories.unused_slots.toggle.hide": "미사용 슬롯 숨기기",
+  "accessories.slot_cosmetics.toggle.enabled": "장신구 슬롯 표시",
+  "accessories.slot_cosmetics.toggle.disabled": "외형 슬롯 표시",
+  "accessories.advanced_options.toggle.enabled": "❤",
+  "accessories.advanced_options.toggle.disabled": "⚗",
+  "accessories.advanced_options.toggle.enabled.tooltip": "추가 화면 설정 옵션 숨기기",
+  "accessories.advanced_options.toggle.disabled.tooltip": "추가 화면 설정 옵션 표시",
+  "accessories.unused_slots.label": "미사용 슬롯:",
+  "accessories.unused_slots.toggle.enabled": [
+    "",
+    {
+      "text": "[",
+      "color": "gray"
+    },
+    {
+      "text": "✔",
+      "color": "#28FFBF"
+    },
+    {
+      "text": "]",
+      "color": "gray"
+    },
+    " 표시됨"
+  ],
+  "accessories.unused_slots.toggle.disabled": [
+    "",
+    {
+      "text": "[",
+      "color": "gray"
+    },
+    {
+      "text": "❌",
+      "color": "#EB1D36"
+    },
+    {
+      "text": "]",
+      "color": "gray"
+    },
+    " 숨김"
+  ],
+  "accessories.unused_slots.toggle.enabled.tooltip": "모든 미사용 슬롯 숨기기",
+  "accessories.unused_slots.toggle.disabled.tooltip": "모든 미사용 슬롯 표시",
+  "accessories.column_amount_slider.label": "열 개수:",
+  "accessories.column_amount_slider.tooltip": "장신구 레이아웃의 열 개수를 조절하는 슬라이더",
+  "accessories.widget_type.label": "위젯 방식:",
+  "accessories.widget_type.paginated": [
+    "",
+    {
+      "text": "[",
+      "color": "gray"
+    },
+    {
+      "text": "☰",
+      "color": "#347ecf"
+    },
+    {
+      "text": "]",
+      "color": "gray"
+    },
+    " 페이지 넘김"
+  ],
+  "accessories.widget_type.paginated.tooltip": "장신구 슬롯의 페이지 넘김 레이아웃",
+  "accessories.widget_type.scrollable": [
+    "",
+    {
+      "text": "[",
+      "color": "gray"
+    },
+    {
+      "text": "⏷",
+      "color": "#953abd"
+    },
+    {
+      "text": "]",
+      "color": "gray"
+    },
+    " 스크롤"
+  ],
+  "accessories.main_widget_position.label": "위젯 위치:",
+  "accessories.main_widget_position.toggle.enabled": [
+    "",
+    {
+      "text": "[",
+      "color": "gray"
+    },
+    {
+      "text": "←",
+      "color": "#32a852"
+    },
+    {
+      "text": "]",
+      "color": "gray"
+    },
+    " 왼쪽"
+  ],
+  "accessories.main_widget_position.toggle.disabled": [
+    "",
+    {
+      "text": "[",
+      "color": "gray"
+    },
+    {
+      "text": "→",
+      "color": "#32a852"
+    },
+    {
+      "text": "]",
+      "color": "gray"
+    },
+    " 오른쪽"
+  ],
+  "accessories.main_widget_position.toggle.enabled.tooltip": "장신구 위젯을 오른쪽으로 이동",
+  "accessories.main_widget_position.toggle.disabled.tooltip": "장신구 위젯을 왼쪽으로 이동",
+  "accessories.group_filter.label": "그룹 필터:",
+  "accessories.group_filter.toggle.enabled": [
+    "",
+    {
+      "text": "[",
+      "color": "gray"
+    },
+    {
+      "text": "✔",
+      "color": "#28FFBF"
+    },
+    {
+      "text": "]",
+      "color": "gray"
+    },
+    " 표시됨"
+  ],
+  "accessories.group_filter.toggle.disabled": [
+    "",
+    {
+      "text": "[",
+      "color": "gray"
+    },
+    {
+      "text": "❌",
+      "color": "#EB1D36"
+    },
+    {
+      "text": "]",
+      "color": "gray"
+    },
+    " 숨김"
+  ],
+  "accessories.group_filter.toggle.enabled.tooltip": "그룹 필터 위젯 숨기기",
+  "accessories.group_filter.toggle.disabled.tooltip": "그룹 필터 위젯 표시",
+  "accessories.side_widget_position.label": "사이드 위치:",
+  "accessories.side_widget_position.toggle.enabled": [
+    "",
+    {
+      "text": "[",
+      "color": "gray"
+    },
+    {
+      "text": "()",
+      "color": "#32a852"
+    },
+    {
+      "text": "]",
+      "color": "gray"
+    },
+    " 함께"
+  ],
+  "accessories.side_widget_position.toggle.disabled": [
+    "",
+    {
+      "text": "[",
+      "color": "gray"
+    },
+    {
+      "text": "||",
+      "color": "#32a852"
+    },
+    {
+      "text": "]",
+      "color": "gray"
+    },
+    " 분리"
+  ],
+  "accessories.side_widget_position.toggle.enabled.tooltip": "사이드 위젯을 장신구 위젯 옆으로 이동",
+  "accessories.side_widget_position.toggle.disabled.tooltip": "사이드 위젯을 장신구 위젯 반대편으로 이동",
+  "accessories.dark_mode_toggle.label": "테마 모드:",
+  "accessories.dark_mode_toggle.toggle.enabled": [
+    "",
+    {
+      "text": "[",
+      "color": "gray"
+    },
+    {
+      "text": "☽",
+      "color": "#3d29c2"
+    },
+    {
+      "text": "]",
+      "color": "gray"
+    },
+    " 다크"
+  ],
+  "accessories.dark_mode_toggle.toggle.disabled": [
+    "",
+    {
+      "text": "[",
+      "color": "gray"
+    },
+    {
+      "text": "☀",
+      "color": "#bffa9b"
+    },
+    {
+      "text": "]",
+      "color": "gray"
+    },
+    " 라이트"
+  ],
+  "accessories.dark_mode_toggle.toggle.enabled.tooltip": "테마를 라이트 모드로 변경",
+  "accessories.dark_mode_toggle.toggle.disabled.tooltip": "테마를 다크 모드로 변경",
+  "accessories.show_equipped_stack_slot_type.label": "장착 유형:",
+  "accessories.show_equipped_stack_slot_type.toggle.enabled": [
+    "",
+    {
+      "text": "[",
+      "color": "gray"
+    },
+    {
+      "text": "✔",
+      "color": "#28FFBF"
+    },
+    {
+      "text": "]",
+      "color": "gray"
+    },
+    " 표시됨"
+  ],
+  "accessories.show_equipped_stack_slot_type.toggle.disabled": [
+    "",
+    {
+      "text": "[",
+      "color": "gray"
+    },
+    {
+      "text": "❌",
+      "color": "#EB1D36"
+    },
+    {
+      "text": "]",
+      "color": "gray"
+    },
+    " 숨김"
+  ],
+  "accessories.show_equipped_stack_slot_type.toggle.enabled.tooltip": "장착한 아이템의 슬롯 유형 숨기기",
+  "accessories.show_equipped_stack_slot_type.toggle.disabled.tooltip": "장착한 아이템의 슬롯 유형 표시",
+  "accessories.entity_look_at_cursor.label": "마우스 바라보기:",
+  "accessories.entity_look_at_cursor.toggle.enabled": [
+    "",
+    {
+      "text": "[",
+      "color": "gray"
+    },
+    {
+      "text": "✔",
+      "color": "#28FFBF"
+    },
+    {
+      "text": "]",
+      "color": "gray"
+    },
+    " 활성화"
+  ],
+  "accessories.entity_look_at_cursor.toggle.disabled": [
+    "",
+    {
+      "text": "[",
+      "color": "gray"
+    },
+    {
+      "text": "❌",
+      "color": "#EB1D36"
+    },
+    {
+      "text": "]",
+      "color": "gray"
+    },
+    " 비활성화"
+  ],
+  "accessories.entity_look_at_cursor.toggle.enabled.tooltip": "커서 바라보기 비활성화",
+  "accessories.entity_look_at_cursor.toggle.disabled.tooltip": "커서 바라보기 활성화",
+  "accessories.lines.toggle.enabled.tooltip": "모든 선 렌더링 숨기기",
+  "accessories.lines.toggle.disabled.tooltip": "모든 선 렌더링 표시",
+  "accessories.crafting_grid.toggle.enabled": "☒",
+  "accessories.crafting_grid.toggle.disabled": "☐",
+  "accessories.crafting_grid.toggle.enabled.tooltip": "작은 조합 격자 숨기기",
+  "accessories.crafting_grid.toggle.disabled.tooltip": "작은 조합 격자 표시",
+  "accessories.widget_type.scrollable.tooltip": "장신구 슬롯의 스크롤 레이아웃",
+  "accessories.selection_screen.message": [
+    "아래는 직접 선택할 수 있는 \n",
+    "화면 옵션입니다. 모드팩이나 \n",
+    "플레이 스타일에 맞게 고르세요. \n\n",
+    "선택한 옵션이 마음에 들지 않으면 \n",
+    "Accessories 설정에서 \n",
+    "언제든 변경할 수 있습니다."
+  ],
+  "accessories.unique_slots.toggle.show": "고유 슬롯 표시",
+  "accessories.unique_slots.toggle.hide": "고유 슬롯 숨기기",
+  "accessories.back.screen": "이전 화면으로",
+  "accessories.open.screen": "장신구 화면 열기",
+  "accessories.reset.group_filter": "그룹 필터 초기화",
+  "text.config.accessories.title": "Accessories 설정",
+  "text.config.accessories.option.useExperimentalCaching": "실험적 캐싱 사용",
+  "text.config.accessories.option.useExperimentalCaching.tooltip": [
+    "다양한 ItemStack 조회를 캐싱하여\n",
+    "성능을 높이려 하지만 문제가 생길 수 있음."
+  ],
+  "text.config.accessories.category.clientOptions": "클라이언트 옵션",
+  "text.config.accessories.category.clientOptions.tooltip": [
+    "렌더링이나 플레이어 입력에 관한 일반적인 클라이언트 측 옵션"
+  ],
+  "text.config.accessories.option.clientOptions.forceNullRenderReplacement": "빈 렌더 대체 강제",
+  "text.config.accessories.option.clientOptions.forceNullRenderReplacement.tooltip": [
+    "렌더링 없음으로 등록된 렌더를\n",
+    "기본 렌더링으로 대체하도록 강제함."
+  ],
+  "text.config.accessories.option.clientOptions.disableEmptySlotScreenError": "빈 장신구 오류 비활성화",
+  "text.config.accessories.option.clientOptions.disableEmptySlotScreenError.tooltip": [
+    "장신구 화면을 열었을 때 사용된 슬롯이 없으면\n",
+    "표시되는 오류 메시지를 비활성화함."
+  ],
+  "text.config.accessories.option.clientOptions.showCosmeticAccessories": "아이템 외형 렌더링 표시",
+  "text.config.accessories.option.clientOptions.showCosmeticAccessories.tooltip": [
+    "장착 시 외형 아이템 변형의 렌더링을 켜거나 끔."
+  ],
+  "text.config.accessories.option.clientOptions.disabledDefaultRenders": "기본 렌더링 비활성화",
+  "text.config.accessories.option.clientOptions.disabledDefaultRenders.tooltip": [
+    "사용 중인 아이템에 대해 포함된 기본 렌더러의 렌더링을 비활성화함."
+  ],
+  "text.config.accessories.option.clientOptions.equipControl": "빠른 손 장착 모드",
+  "text.config.accessories.option.clientOptions.equipControl.tooltip": [
+    "손에 든 스택을 빠르게 장착하는 데 쓰는 방식을 바꿈."
+  ],
+  "text.config.accessories.enum.playerEquipControl.must_crouch": "웅크리기 필요",
+  "text.config.accessories.enum.playerEquipControl.must_not_crouch": "웅크리지 않음",
+  "text.config.accessories.enum.playerEquipControl.disabled": "비활성화",
+  "text.config.accessories.category.screenOptions": "화면 옵션",
+  "text.config.accessories.category.screenOptions.tooltip": [
+    "모든 변형 화면 설정과 삽입된 버튼 오프셋을 포함함"
+  ],
+  "text.config.accessories.option.screenOptions.selectedScreenType": "선택한 화면 유형",
+  "text.config.accessories.option.screenOptions.selectedScreenType.tooltip": [
+    "사용할 화면을 조정함. 미정이면\n",
+    "사용자 선택 창이 표시됨."
+  ],
+  "text.config.accessories.enum.screenType.none": "미정",
+  "text.config.accessories.enum.screenType.original": "기본",
+  "text.config.accessories.enum.screenType.experimental_v1": "실험적",
+  "text.config.accessories.option.screenOptions.showUnusedSlots": "미사용 슬롯 표시",
+  "text.config.accessories.option.screenOptions.showUnusedSlots.tooltip": "미사용 슬롯 필터링 전환",
+  "text.config.accessories.option.screenOptions.allowSlotScrolling": "화면 슬롯 스크롤 허용",
+  "text.config.accessories.option.screenOptions.allowSlotScrolling.tooltip": [
+    "해당 모드가 스택 스크롤을 허용하는 경우 유용하며,\n",
+    "장신구를 넘길 때 문제가 생길 수 있음."
+  ],
+  "text.config.accessories.option.screenOptions.showEquippedStackSlotType": "장착한 스택의 슬롯 유형 표시",
+  "text.config.accessories.option.screenOptions.showEquippedStackSlotType.tooltip": [
+    "아이템이 장착된 슬롯 유형을 툴팁에 표시함."
+  ],
+  "text.config.accessories.option.screenOptions.entityLooksAtMouseCursor": "개체가 마우스 커서를 따라가게 하기",
+  "text.config.accessories.option.screenOptions.entityLooksAtMouseCursor.tooltip": [
+    "켜면 개체가 마우스 커서를 따라가고,\n",
+    "끄면 개체를 수동으로 회전할 수 있음."
+  ],
+  "text.config.accessories.option.screenOptions.allowSideBarCraftingGrid": "사이드바 안에 조합 격자 허용",
+  "text.config.accessories.option.screenOptions.allowSideBarCraftingGrid.tooltip": [
+    "그룹 필터가 없으면 조합 격자를\n",
+    "아래쪽 대신 사이드바 안에 두려고 시도함."
+  ],
+  "text.config.accessories.section.button_offsets": "삽입된 버튼 오프셋",
+  "text.config.accessories.option.screenOptions.inventoryButtonOffset": "인벤토리 버튼 오프셋",
+  "text.config.accessories.option.screenOptions.inventoryButtonOffset.x": "X 오프셋",
+  "text.config.accessories.option.screenOptions.inventoryButtonOffset.y": "Y 오프셋",
+  "text.config.accessories.option.screenOptions.creativeInventoryButtonOffset": "크리에이티브 인벤토리 버튼 오프셋",
+  "text.config.accessories.option.screenOptions.creativeInventoryButtonOffset.x": "X 오프셋",
+  "text.config.accessories.option.screenOptions.creativeInventoryButtonOffset.y": "Y 오프셋",
+  "text.config.accessories.section.experimental": "실험적 화면",
+  "text.config.accessories.option.screenOptions.isDarkMode": "다크 모드 테마 사용",
+  "text.config.accessories.option.screenOptions.isDarkMode.tooltip": [
+    "실험적 화면의 테마를 다크 모드로 바꿈."
+  ],
+  "text.config.accessories.section.legacy": "기본 화면",
+  "text.config.accessories.option.screenOptions.showGroupTabs": "빠른 이동 그룹 탭 표시",
+  "text.config.accessories.option.screenOptions.showGroupTabs.tooltip": [
+    "기본 화면의 그룹 탭을 표시하거나 숨김."
+  ],
+  "text.config.accessories.section.hover": "마우스 오버 효과",
+  "text.config.accessories.category.screenOptions.hoveredOptions": "마우스 오버 옵션",
+  "text.config.accessories.category.screenOptions.hoveredOptions.tooltip": [
+    "마우스를 올린 항목의 렌더링 효과를 제어하는 옵션"
+  ],
+  "text.config.accessories.option.screenOptions.hoveredOptions.brightenHovered": "마우스 올린 항목 밝게",
+  "text.config.accessories.option.screenOptions.hoveredOptions.cycleBrightness": "밝기 순환",
+  "text.config.accessories.option.screenOptions.hoveredOptions.line": "선 그리기",
+  "text.config.accessories.option.screenOptions.hoveredOptions.clickbait": "클릭 유도",
+  "text.config.accessories.category.screenOptions.unHoveredOptions": "마우스 미오버 옵션",
+  "text.config.accessories.category.screenOptions.unHoveredOptions.tooltip": [
+    "마우스를 올리지 않은 항목의 렌더링 효과를 제어하는 옵션"
+  ],
+  "text.config.accessories.option.screenOptions.unHoveredOptions.renderUnHovered": "미오버 항목 렌더링",
+  "text.config.accessories.option.screenOptions.unHoveredOptions.darkenUnHovered": "미오버 항목 어둡게",
+  "text.config.accessories.option.screenOptions.unHoveredOptions.darkenedBrightness": "어두워지는 밝기",
+  "text.config.accessories.option.screenOptions.unHoveredOptions.darkenedOpacity": "어두워지는 불투명도",
+  "text.config.accessories.option.disabledDefaultRenders": "비활성화된 기본 렌더러",
+  "text.config.accessories.option.disabledDefaultRenders.tooltip": [
+    "특정 슬롯의 기본 렌더링을 블록 또는/및\n",
+    "아이템 렌더링에 대해 비활성화할 때 유용함"
+  ],
+  "text.config.accessories.option.clientOptions.disabledDefaultRenders.slotType": "슬롯",
+  "text.config.accessories.option.clientOptions.disabledDefaultRenders.targetType": "유형",
+  "text.config.accessories.enum.targetType.item": "아이템",
+  "text.config.accessories.enum.targetType.block": "블록",
+  "text.config.accessories.enum.targetType.all": "전체",
+  "text.config.accessories.option.modifiers": "슬롯 개수 수정자",
+  "text.config.accessories.option.modifiers.tooltip": [
+    "데이터팩 없이도 특정 슬롯 유형에 오프셋 값을 더할 수 있어\n",
+    "유용하며,\n",
+    "양수와 음수 모두 가능함."
+  ],
+  "text.config.accessories.option.modifiers.slotType": "슬롯",
+  "text.config.accessories.option.modifiers.amount": "오프셋"
+}

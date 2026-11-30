@@ -54,6 +54,9 @@ gradle wrapper      # 처음 한 번 (gradlew 생성)
 - 허기 회복 효과(아드레날린 부스터, 피드백 회로 등)가 수분도 같은 비율로 회복
 - LSO는 리플렉션으로만 호출. 운동 프레임의 "허기 80% 이상" 조건은 허기 기준 그대로 둠
 
+### 한국어 번역 (`assets/<모드>/lang/ko_kr.json`)
+한국어가 없던 모드에 번역 추가: Chromeware, Cinematic Interactions, Cinematic Interactions: Create, Let It Walk, Create: Frostworks, Accessories. 나머지 모드는 jar가 있어야 추가할 수 있음.
+
 ### Chromeware + Let It Walk (키 겹침)
 - Let It Walk로 조종하는 동안 Chromeware의 R(팔 하드웨어)과 B(사이버웨어 메뉴) 입력을 무시 (`PilotKeyGuard`)
 - 운영체제(X)는 조종 중에도 사용 가능. Let It Walk 상승의 기본 키도 X라서, 상승 키를 B로 옮겨 쓰는 것을 전제로 함 (B는 위 보호로 조종 중 메뉴가 안 열림)
