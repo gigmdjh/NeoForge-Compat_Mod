@@ -9,7 +9,7 @@
         },
         {
           "type": "neoforge:item_exists",
-          "item": "mca:gold_ring"
+          "item": "mca:wedding_ring"
         }
       ]
     }
@@ -24,7 +24,7 @@
       "item": "minecraft:iron_block"
     },
     {
-      "item": "mca:gold_ring"
+      "item": "mca:wedding_ring"
     }
   ],
   "result": {
