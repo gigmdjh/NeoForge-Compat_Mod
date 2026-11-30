@@ -23,6 +23,7 @@
     "chromeware.CyberwareScreenMixin",
     "chromeware.NetrunningClientMixin",
     "iris.IrisNightVisionMixin",
-    "cinecreate.GripMixin"
+    "cinecreate.GripMixin",
+    "mca.ColorBlindnessOpticsMixin"
   ]
 }
