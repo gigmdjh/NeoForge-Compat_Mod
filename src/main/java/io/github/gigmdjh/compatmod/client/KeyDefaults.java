@@ -12,26 +12,28 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
 /**
- * 모드팩 기본 키 배치를 플레이어마다 최초 1회 적용한다.
+ * 모드팩 기본 키 배치를 게임 인스턴스마다 항목별 최초 1회 적용한다.
  *
- * <p>키 설정은 각 플레이어의 {@code options.txt}에 저장되므로 모드를 설치하는 것만으로는 바뀌지 않는다.
- * 그래서 첫 클라이언트 틱에 아래 목록을 확인해서, 해당 키가 <b>아직 모드 원래 기본값 그대로</b>일 때만
- * 새 키로 바꾼다. 플레이어가 직접 바꿔둔 키는 건드리지 않는다.
+ * <p>실제 키 설정은 Minecraft의 {@code options.txt}에 저장한다. 첫 클라이언트 틱에
+ * 해당 키가 모드 원래 기본값 그대로일 때만 새 키로 바꾸며, 사용자가 직접 변경한 키는 건드리지 않는다.
  *
- * <p>항목마다 처리 여부를 {@code config/compatmod-key-migrations.txt}에 기록해서, 한 번 처리한 뒤에는
- * 플레이어가 키를 다시 바꿔도 되돌리지 않는다. 대상 모드가 아직 없으면 기록하지 않고 다음 실행 때 다시 본다.
- * 다시 적용하고 싶으면 이 파일을 지우면 된다.
+ * <p>처리한 항목 ID는 모드 버전과 무관한 {@code config/compatmod-key-migrations.txt}에 저장한다.
+ * 따라서 모드를 업데이트해도 이미 처리한 키는 다시 변경되지 않는다. 새 마이그레이션을 추가할 때는
+ * 새로운 ID를 부여하고 기존 ID를 버전별로 바꾸지 않는다. 대상 모드가 없으면 처리 기록을 남기지 않아
+ * 나중에 설치되었을 때 적용할 수 있다.
  */
 @EventBusSubscriber(modid = CompatMod.MOD_ID, value = Dist.CLIENT)
 public final class KeyDefaults {
-    /** @param id 처리 기록에 쓰는 이름, @param oldKey 모드 원래 기본 키, @param newKey 바꿀 키 */
+    /** @param id 버전과 무관하게 유지할 처리 ID, @param oldKey 모드 원래 기본 키, @param newKey 바꿀 키 */
     private record Entry(String id, String mapping, String oldKey, String newKey) {
     }
 
@@ -64,12 +66,16 @@ public final class KeyDefaults {
         done = true;
         try {
             apply(mc);
+        } catch (IOException e) {
+            // 기록을 읽지 못하면 추측으로 덮어쓰지 않고 이번 실행에서는 키 변경을 중단한다.
+            CompatMod.LOGGER.warn("[{}] 키 마이그레이션 기록을 처리하지 못했습니다. 기존 키 설정은 유지합니다.",
+                    CompatMod.MOD_ID, e);
         } catch (Throwable t) {
             CompatMod.LOGGER.warn("[{}] 기본 키 배치 적용에 실패했습니다", CompatMod.MOD_ID, t);
         }
     }
 
-    private static void apply(Minecraft mc) {
+    private static void apply(Minecraft mc) throws IOException {
         Path marker = FMLPaths.CONFIGDIR.get().resolve("compatmod-key-migrations.txt");
         Set<String> handled = readMarker(marker);
         boolean markerChanged = false;
@@ -83,12 +89,14 @@ public final class KeyDefaults {
             if (mapping == null) {
                 continue; // 대상 모드가 없음: 나중에 설치되면 다시 확인
             }
+            // 기본값이 그대로인 경우에만 자동 변경한다. 사용자 지정 키는 그대로 둔다.
             if (mapping.isDefault() && mapping.getKey().getName().equals(entry.oldKey())) {
                 mapping.setKey(InputConstants.getKey(entry.newKey()));
                 keysChanged = true;
                 CompatMod.LOGGER.info("[{}] 키 배치 적용: {} {} -> {}",
                         CompatMod.MOD_ID, entry.mapping(), entry.oldKey(), entry.newKey());
             }
+            // 사용자가 이미 바꿨거나 기본값이 다른 경우도 처리 완료로 기록해 이후 업데이트에서 덮어쓰지 않는다.
             handled.add(entry.id());
             markerChanged = true;
         }
@@ -111,32 +119,38 @@ public final class KeyDefaults {
         return null;
     }
 
-    private static Set<String> readMarker(Path file) {
+    private static Set<String> readMarker(Path file) throws IOException {
         Set<String> ids = new LinkedHashSet<>();
-        try {
-            if (Files.exists(file)) {
-                for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
-                    String id = line.trim();
-                    if (!id.isEmpty() && !id.startsWith("#")) {
-                        ids.add(id);
-                    }
+        if (Files.exists(file)) {
+            for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
+                String id = line.trim();
+                if (!id.isEmpty() && !id.startsWith("#")) {
+                    ids.add(id);
                 }
             }
-        } catch (IOException e) {
-            CompatMod.LOGGER.warn("[{}] 키 배치 기록을 읽지 못했습니다: {}", CompatMod.MOD_ID, e.toString());
         }
         return ids;
     }
 
-    private static void writeMarker(Path file, Set<String> ids) {
+    private static void writeMarker(Path file, Set<String> ids) throws IOException {
+        Path parent = file.getParent();
+        Files.createDirectories(parent);
+        StringBuilder text = new StringBuilder(
+                "# Stable migration IDs. Keep this file when updating compatmod; do not version or reset it.\n");
+        for (String id : ids) {
+            text.append(id).append('\n');
+        }
+
+        Path temp = Files.createTempFile(parent, "compatmod-key-migrations-", ".tmp");
         try {
-            StringBuilder text = new StringBuilder("# compatmod가 이미 처리한 기본 키 배치 항목. 지우면 다음 실행 때 다시 적용합니다.\n");
-            for (String id : ids) {
-                text.append(id).append('\n');
+            Files.writeString(temp, text.toString(), StandardCharsets.UTF_8);
+            try {
+                Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            } catch (AtomicMoveNotSupportedException ignored) {
+                Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING);
             }
-            Files.writeString(file, text.toString(), StandardCharsets.UTF_8);
-        } catch (IOException e) {
-            CompatMod.LOGGER.warn("[{}] 키 배치 기록을 저장하지 못했습니다: {}", CompatMod.MOD_ID, e.toString());
+        } finally {
+            Files.deleteIfExists(temp);
         }
     }
 }
