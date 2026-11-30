@@ -10,7 +10,14 @@
   "mixins": [
     "chromeware.ArmImplantsMixin",
     "chromeware.ExtendoGripMixin",
-    "cinecreate.CrankMenuMixin"
+    "cinecreate.CrankMenuMixin",
+    "chromeware.thirst.JumpThirstMixin",
+    "chromeware.thirst.PunchThirstMixin",
+    "chromeware.thirst.MantisThirstMixin",
+    "chromeware.thirst.LashThirstMixin",
+    "chromeware.thirst.ReleaseThirstMixin",
+    "chromeware.thirst.GunThirstMixin",
+    "chromeware.thirst.RestoreHungerThirstMixin"
   ],
   "client": [
     "chromeware.CyberwareScreenMixin",

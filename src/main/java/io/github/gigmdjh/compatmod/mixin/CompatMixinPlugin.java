@@ -14,6 +14,7 @@ import java.util.Set;
  *
  * <ul>
  *   <li>{@code chromeware.*}: Chromeware 필요</li>
+ *   <li>{@code chromeware.thirst.*}: Chromeware + Legendary Survival Overhaul 필요</li>
  *   <li>{@code iris.*}: Iris + Chromeware 필요</li>
  *   <li>{@code cinecreate.*}: Chromeware + Cinematic Interactions: Create 필요</li>
  * </ul>
@@ -33,6 +34,9 @@ public class CompatMixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         String rest = mixinClassName.startsWith(PREFIX) ? mixinClassName.substring(PREFIX.length()) : mixinClassName;
+        if (rest.startsWith("chromeware.thirst.")) {
+            return present("chromeware") && present("legendarysurvivaloverhaul");
+        }
         if (rest.startsWith("chromeware.")) {
             return present("chromeware");
         }
