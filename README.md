@@ -25,6 +25,11 @@ gradle wrapper      # 처음 한 번 (gradlew 생성)
 
 ## 호환 처리 목록
 
+### MCA 색맹 특성 + Chromeware 광학 안구
+- Chromeware의 광학 안구가 이식되어 있으면 MCA의 `color_blind` 특성 판정을 클라이언트에서 무효화해 색맹 화면 효과를 끔
+- 광학 안구를 제거하면 MCA의 원래 색맹 판정과 화면 효과가 다시 적용됨
+- MCA와 Chromeware가 모두 있을 때만 적용 (`ColorBlindnessOpticsMixin`)
+
 ### Create: Chromeware (익스텐도 그립 이식)
 - 익스텐도 그립(기계팔) 이식을 왼팔에도 허용 (`ArmImplantsMixin`)
 - 왼팔에 이식한 익스텐도 그립도 작동하고 도달 거리가 적용됨 (`ExtendoGripMixin`)
@@ -65,8 +70,7 @@ gradle wrapper      # 처음 한 번 (gradlew 생성)
 
 ### 기본 키 배치 (게임 인스턴스에서 항목별 최초 1회 자동 적용)
 키 설정은 Minecraft의 `options.txt`에 저장됩니다. 아래 키는 모드 원래 기본값 그대로일 때만 자동 변경하며, 사용자가 직접 지정한 키는 덮어쓰지 않습니다.
-처리한 항목 ID는 `config/compatmod-key-migrations.txt`에 저장됩니다. 이 기록은 **모드 버전과 무관하게 유지**되므로, Compat Mod를 업데이트해도 이미 적용한 키를 다시 바꾸지 않습니다. 이 파일을 모드 업데이트 때 삭제하거나 초기화하지 마세요.
-대상 모드가 설치되어 있지 않으면 처리 기록을 남기지 않아, 나중에 설치된 뒤 한 번 적용할 수 있습니다. 의도적으로 키 마이그레이션을 다시 실행하려는 경우에만 기록 파일을 삭제하세요. (`KeyDefaults`)
+처리한 항목 ID는 `config/compatmod-key-migrations.txt`에 저장됩니다. 이 기록은 **모드 버전과 무관하게 유지**되므로, Compat Mod를 업데이트해도 이미 적용한 키를 다시 바꾸지 않습니다. 이 파일을 모드 업데이트 때 삭제하거나 초기화하지 마세요. (`KeyDefaults`)
 
 | 기능 | 원래 기본값 | 적용 값 |
 |---|---|---|
@@ -84,13 +88,13 @@ gradle wrapper      # 처음 한 번 (gradlew 생성)
 
 - 왼팔 이식 후 1인칭 팔 렌더링, 이식 화면(CyberwareScreen)의 슬롯 표시
 - 양팔 이식 시 도달 거리가 겹쳐서 적용되는지
+- MCA 색맹 특성이 있는 플레이어로 광학 안구 이식/제거 시 화면 효과가 즉시 전환되는지
 
 ## 구조
 
 - `src/main/java/io/github/gigmdjh/compatmod/CompatMod.java`: 모드 진입점
 - `src/main/resources/META-INF/neoforge.mods.toml`: 모드 메타데이터 (`gradle.properties` 값 치환)
-- `gradle.properties`: 모드 ID, 버전, NeoForge 버전
 
 ## 상태
 
-뼈대만 있는 초기 단계입니다. 실제 호환 처리는 아직 없습니다.
+호환 처리의 일부는 게임 내 검증이 필요합니다. 대상 모드 버전이 바뀌면 다시 확인해야 합니다.
