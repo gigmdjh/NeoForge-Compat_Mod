@@ -40,8 +40,8 @@ import java.util.UUID;
 public final class CapriDefense {
     /** 투사체를 막는 거리(블록) */
     private static final double STOP_RADIUS = 2.0;
-    /** 근접 반격의 고정 피해량 (체력 10 = 하트 5칸) */
-    private static final float COUNTER_DAMAGE = 10.0f;
+    /** 근접 반격의 고정 피해량 (체력 6 = 하트 3칸) */
+    private static final float COUNTER_DAMAGE = 6.0f;
     /** 근접 반격 쿨타임(틱, 3초) */
     private static final int COOLDOWN_TICKS = 60;
     private static final String STOPPED_TAG = "compatmod_capri_stopped";
