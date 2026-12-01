@@ -41,9 +41,7 @@ public final class CapriDefense {
     /** 투사체를 막는 거리(블록) */
     private static final double STOP_RADIUS = 2.0;
     /** 근접 반격의 고정 피해량 (체력 6 = 하트 3칸) */
-    private static final float COUNTER_DAMAGE = 6.0f;
     /** 근접 반격 쿨타임(틱, 3초) */
-    private static final int COOLDOWN_TICKS = 60;
     private static final String STOPPED_TAG = "compatmod_capri_stopped";
 
     private static final ResourceKey<DamageType> OVERLOAD = ResourceKey.create(Registries.DAMAGE_TYPE,
@@ -139,7 +137,7 @@ public final class CapriDefense {
         ServerLevel level = player.serverLevel();
         long now = level.getGameTime();
         Long last = LAST_COUNTER.get(player.getUUID());
-        if (last != null && now - last < COOLDOWN_TICKS) {
+        if (last != null && now - last < CapriBonus.counterCooldown(CapriBonus.level(player))) {
             return; // 쿨타임 중에는 평소처럼 맞는다
         }
         LAST_COUNTER.put(player.getUUID(), now);
@@ -151,7 +149,7 @@ public final class CapriDefense {
         CapriEffects.arcs(level, to, 5);
         level.playSound(null, attacker.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 0.5f, 1.7f);
         var holder = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(OVERLOAD);
-        attacker.hurt(new DamageSource(holder, player), COUNTER_DAMAGE);
+        attacker.hurt(new DamageSource(holder, player), CapriBonus.counterDamage(CapriBonus.level(player)));
     }
 
     private static boolean isMelee(DamageSource source) {

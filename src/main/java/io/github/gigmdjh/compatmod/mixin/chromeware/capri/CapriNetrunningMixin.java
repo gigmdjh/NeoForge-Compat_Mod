@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.chromeware.netrunning.Quickhack;
+import io.github.gigmdjh.compatmod.capri.CapriBonus;
 import io.github.gigmdjh.compatmod.capri.CapriState;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
@@ -49,13 +50,17 @@ public abstract class CapriNetrunningMixin {
 
     @ModifyReturnValue(method = "uploadTicks", at = @At("RETURN"), remap = false)
     private static int compatmod$fastUpload(int original, Player player, Quickhack hack) {
-        return CapriState.has(player) ? Math.max(1, original / 4) : original;
+        return CapriState.has(player) ? Math.max(1, (int) (original / CapriBonus.uploadDivisor(CapriBonus.level(player)))) : original;
     }
 
     /** 서버의 사거리 검사(거리 제곱 1024 = 32칸)를 128칸(16384)으로 넓힌다. */
     @ModifyExpressionValue(method = "targetAllowed",
             at = @At(value = "CONSTANT", args = "doubleValue=1024.0"), remap = false)
     private static double compatmod$range(double original, @Local(argsOnly = true) Player player) {
-        return CapriState.has(player) ? original * 16.0 : original;
+        if (!CapriState.has(player)) {
+            return original;
+        }
+        double f = CapriBonus.rangeFactor(CapriBonus.level(player));
+        return original * f * f;
     }
 }

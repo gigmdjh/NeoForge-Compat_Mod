@@ -7,6 +7,7 @@
   "message.compatmod.capri.possessed": "Capri has taken your body! The deck fires on its own... you have 30 seconds.",
   "message.compatmod.capri.released": "Capri let go.",
   "message.compatmod.capri.no_slot": "The chip needs a free Cyberdeck slot.",
+  "tooltip.compatmod.capri_chip.bond": "Gets stronger with Capri's affection (hearts): range up to x8, upload up to 1/8, faster Humanity recovery, lower quickhack Humanity cost, stronger counter.",
   "tooltip.compatmod.capri_chip.slot": "Takes up one Cyberdeck shard slot.",
   "message.compatmod.capri.removed": "The Capri chip was pulled out.",
   "message.compatmod.capri.not_installed": "No Capri chip is installed.",
