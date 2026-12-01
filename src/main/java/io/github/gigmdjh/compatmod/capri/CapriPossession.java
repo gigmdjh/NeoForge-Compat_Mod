@@ -24,12 +24,12 @@ import java.util.UUID;
 
 /**
  * 용량이 모자란 채로 칩을 꽂으면 죽는 대신 카프리가 몸을 장악한다.
- * 장악 중에는 플레이어 의지와 상관없이 주변 대상에게 퀵핵이 무작위로 남발된다 (RAM/업로드 무시).
+ * 장악 중에는 플레이어 의지와 상관없이 주변 대상(다른 플레이어 포함)에게 퀵핵이 무작위로 남발된다 (RAM/업로드 무시). 30초가 지나면 과부하로 사망한다.
  */
 @EventBusSubscriber(modid = CompatMod.MOD_ID)
 public final class CapriPossession {
     /** 장악 지속 시간 (틱). 20틱 = 1초 */
-    public static final int DURATION_TICKS = 400;
+    public static final int DURATION_TICKS = 600;
     /** 퀵핵 발사 간격 (틱) */
     public static final int FIRE_INTERVAL = 10;
     /** 대상 탐색 반경 */
@@ -77,7 +77,7 @@ public final class CapriPossession {
         }
         if (left <= 1) {
             ACTIVE.remove(player.getUUID());
-            player.displayClientMessage(Component.translatable("message.compatmod.capri.released"), true);
+            CapriEffects.overload(player);
         } else {
             ACTIVE.put(player.getUUID(), left - 1);
         }
@@ -86,7 +86,8 @@ public final class CapriPossession {
     private static void fire(ServerPlayer player, ServerLevel level) {
         List<LivingEntity> targets = new ArrayList<>();
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(player.blockPosition()).inflate(RADIUS),
-                x -> x != player && x.isAlive() && !(x instanceof Player))) {
+                x -> x != player && x.isAlive() && !x.isSpectator()
+                        && !(x instanceof Player p && p.getAbilities().invulnerable))) {
             targets.add(e);
         }
         if (targets.isEmpty()) {
