@@ -33,7 +33,10 @@ public abstract class CapriScannerHudMixin {
         int x = box.x0();
         int y = box.y1() + 3;
         int w = Math.max(90, box.x1() - box.x0());
-        UI.box(graphics, x, y, w, 18, UI.edge("capri_scan", selected, selected, false), PonderUi.BACKGROUND, 0);
+        UI.panel(graphics, x, y, w, 18);
+        if (selected) {
+            graphics.fill(x + 1, y + 1, x + w - 1, y + 17, 0x30FFFFFF);
+        }
         graphics.renderItem(new ItemStack(CapriSetup.CAPRI_CHIP.get()), x + 1, y + 1);
         UI.text(graphics, mc.font, Component.translatable("item.compatmod.capri_chip"), x + 22, y + 5,
                 selected ? PonderUi.TEXT : PonderUi.FAINT);

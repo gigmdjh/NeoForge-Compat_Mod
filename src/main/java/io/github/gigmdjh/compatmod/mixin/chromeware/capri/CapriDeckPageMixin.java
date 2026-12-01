@@ -113,7 +113,11 @@ public abstract class CapriDeckPageMixin {
         int x = mode == 2 ? LEFT : RIGHT;
         int y = TOP + row * ROW;
         boolean hover = compatmod$hit(mx, my, x, row);
-        ui.box(graphics, x, y, WIDTH, HEIGHT, ui.edge("capri_shard", hover, false, false), PonderUi.BACKGROUND, 0);
+        // box/edge는 Catnip 타입(Couple, Color)을 쓰므로 컴파일 클래스패스에 없다. Catnip 타입이 없는 panel로 그린다.
+        ui.panel(graphics, x, y, WIDTH, HEIGHT);
+        if (hover) {
+            graphics.fill(x + 1, y + 1, x + WIDTH - 1, y + HEIGHT - 1, 0x30FFFFFF);
+        }
         graphics.renderItem(new ItemStack(CapriSetup.CAPRI_CHIP.get()), x + 1, y);
         ui.text(graphics, font, Component.translatable("item.compatmod.capri_chip"), x + 22, y + 4, PonderUi.TEXT);
         Component tag = Component.translatable(mode == 2 ? "screen.compatmod.capri.installed" : "screen.compatmod.capri.insert");
