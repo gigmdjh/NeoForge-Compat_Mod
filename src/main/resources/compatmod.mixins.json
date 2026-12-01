@@ -30,6 +30,8 @@
     "mca.ColorBlindnessOpticsMixin",
     "chromeware.capri.CapriScannerMixin",
     "chromeware.capri.CapriScanModeMixin",
+    "chromeware.capri.CapriScannerSelectMixin",
+    "chromeware.capri.CapriScannerHudMixin",
     "chromeware.capri.CapriDeckPageMixin",
     "chromeware.capri.CapriHackFxMixin"
   ]
