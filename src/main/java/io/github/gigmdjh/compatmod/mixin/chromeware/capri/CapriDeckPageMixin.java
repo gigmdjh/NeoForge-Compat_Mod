@@ -29,7 +29,7 @@ import java.util.List;
  * 사이버덱 탭에 카프리 칩을 다른 샤드처럼 보여준다.
  * <ul>
  *   <li>인벤토리에 칩이 있으면 오른쪽 샤드 목록의 맨 끝 항목으로 나온다. 마우스 휠로 스크롤해서 고르고, 좌클릭하면 장착한다.</li>
- *   <li>장착 중이면 왼쪽 프로그램 목록 맨 끝(프로그램 바로 다음 줄)에 나오고, 좌클릭하면 뺀다.</li>
+ *   <li>장착 중이면 왼쪽 프로그램 목록 맨 끝(프로그램 바로 다음 줄)에 나오고, 좌클릭하면 빼고, Shift+좌클릭하면 카프리와 대화창이 열린다.</li>
  * </ul>
  * 목록은 Chromeware가 그리므로, 스크롤 한계만 한 칸 늘리고 칩 줄은 우리가 위에 덧그린다.
  * 줄 시작 y=42, 줄 간격 23, 보이는 줄 8개는 Chromeware 값과 같다.
@@ -141,7 +141,11 @@ public abstract class CapriDeckPageMixin {
         }
         int row = compatmod$row(player, mode);
         if (row >= 0 && compatmod$hit(mx, my, mode == 2 ? LEFT : RIGHT, row)) {
-            PacketDistributor.sendToServer(new CapriRequest(mode == 1));
+            if (mode == 2 && net.minecraft.client.gui.screens.Screen.hasShiftDown()) {
+                io.github.gigmdjh.compatmod.capri.CapriChatScreen.open();
+            } else {
+                PacketDistributor.sendToServer(new CapriRequest(mode == 1));
+            }
             cir.setReturnValue(true);
         }
     }

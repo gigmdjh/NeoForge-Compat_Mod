@@ -1,17 +1,13 @@
 package io.github.gigmdjh.compatmod.capri;
 
-import com.mojang.brigadier.Command;
 import io.github.gigmdjh.compatmod.CompatMod;
-import net.minecraft.commands.Commands;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -29,7 +25,6 @@ public final class CapriSetup {
         CapriState.TYPES.register(modBus);
         modBus.addListener(CapriSetup::onCreativeTab);
         modBus.addListener(CapriSetup::onPayloads);
-        NeoForge.EVENT_BUS.addListener(CapriSetup::onCommands);
     }
 
     private static void onPayloads(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) {
@@ -45,10 +40,4 @@ public final class CapriSetup {
         }
     }
 
-    /** {@code /capri remove}: 꽂은 칩을 빼서 인벤토리로 돌려받는다. */
-    private static void onCommands(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("capri")
-                .then(Commands.literal("remove").executes(ctx ->
-                        CapriActions.remove(ctx.getSource().getPlayerOrException()) ? Command.SINGLE_SUCCESS : 0)));
-    }
 }

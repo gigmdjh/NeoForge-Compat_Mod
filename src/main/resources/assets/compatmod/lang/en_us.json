@@ -18,10 +18,10 @@
   "tooltip.compatmod.capri_chip.ram": "Cyberdeck RAM becomes unlimited.",
   "tooltip.compatmod.capri_chip.upload": "Greatly reduced upload time.",
   "tooltip.compatmod.capri_chip.range": "Greatly increased quickhack range.",
-  "tooltip.compatmod.capri_chip.remove": "Pull it out from the Cyberdeck page or with /capri remove.",
+  "tooltip.compatmod.capri_chip.remove": "Click it on the Cyberdeck page to pull it out.",
   "screen.compatmod.capri.installed": "Installed",
   "screen.compatmod.capri.insert": "Insert",
-  "screen.compatmod.capri.hint_remove": "Click to pull the chip out.",
+  "screen.compatmod.capri.hint_remove": "Click to pull the chip out. Shift+click to talk to Capri.",
   "screen.compatmod.capri.hint_insert": "Click to insert the chip.",
   "capri.talk.greet.low": "...You again? Spit it out, then.",
   "capri.talk.greet.mid": "Oh, you're here. What should we play with today?",
@@ -54,7 +54,5 @@
   "screen.compatmod.capri.action.story": "Story",
   "screen.compatmod.capri.action.flirt": "Flirt",
   "screen.compatmod.capri.action.hug": "Hug",
-  "key.compatmod.capri_talk": "Talk to Capri",
-  "key.categories.compatmod": "Compat Mod",
-  "tooltip.compatmod.capri_chip.talk": "Once installed, press \\ to talk to Capri."
+  "tooltip.compatmod.capri_chip.talk": "Shift+click the installed chip on the Cyberdeck page to talk to Capri."
 }

@@ -18,10 +18,10 @@
   "tooltip.compatmod.capri_chip.ram": "사이버덱 RAM 무제한",
   "tooltip.compatmod.capri_chip.upload": "업로드 시간 대폭 감소",
   "tooltip.compatmod.capri_chip.range": "퀵핵 사거리 대폭 증가",
-  "tooltip.compatmod.capri_chip.remove": "사이버덱 탭에서 누르거나 /capri remove 로 뽑습니다.",
+  "tooltip.compatmod.capri_chip.remove": "사이버덱 탭에서 눌러서 뽑습니다.",
   "screen.compatmod.capri.installed": "장착됨",
   "screen.compatmod.capri.insert": "꽂기",
-  "screen.compatmod.capri.hint_remove": "클릭하면 칩을 뺍니다.",
+  "screen.compatmod.capri.hint_remove": "클릭하면 칩을 뽑고, Shift+클릭하면 카프리와 대화합니다.",
   "screen.compatmod.capri.hint_insert": "클릭하면 칩을 꽂습니다.",
   "capri.talk.greet.low": "…뭐야, 또 너야? 용건이 있으면 빨리 말해.",
   "capri.talk.greet.mid": "어, 왔네. 오늘은 뭐 하고 놀까?",
@@ -54,7 +54,5 @@
   "screen.compatmod.capri.action.story": "이야기",
   "screen.compatmod.capri.action.flirt": "플러팅",
   "screen.compatmod.capri.action.hug": "포옹",
-  "key.compatmod.capri_talk": "카프리와 대화",
-  "key.categories.compatmod": "호환성 모드",
-  "tooltip.compatmod.capri_chip.talk": "꽂은 뒤 \\ 키로 카프리와 대화할 수 있습니다."
+  "tooltip.compatmod.capri_chip.talk": "사이버덱 탭에서 꽂은 칩을 Shift+클릭하면 카프리와 대화할 수 있습니다."
 }

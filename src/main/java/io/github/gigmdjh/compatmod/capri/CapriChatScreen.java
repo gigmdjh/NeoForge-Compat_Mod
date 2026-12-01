@@ -26,7 +26,7 @@ public class CapriChatScreen extends Screen {
 
     public static void open() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player != null && CapriState.has(mc.player) && mc.screen == null) {
+        if (mc.player != null && CapriState.has(mc.player)) {
             mc.setScreen(new CapriChatScreen());
         }
     }
