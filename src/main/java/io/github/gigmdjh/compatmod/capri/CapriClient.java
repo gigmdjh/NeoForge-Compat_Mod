@@ -63,6 +63,9 @@ public final class CapriClient {
         }
     }
 
+    /** 스캐너 퀵핵 목록에서 카프리 샤드가 선택된 상태 (스캐너/HUD 믹스인이 공유) */
+    public static boolean scannerSelected;
+
     private static boolean renderFailed;
 
     @SubscribeEvent

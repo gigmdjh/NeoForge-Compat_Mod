@@ -3,6 +3,7 @@ package io.github.gigmdjh.compatmod.mixin.chromeware.capri;
 import com.chromeware.client.cyberware.PonderUi;
 import com.chromeware.client.hud.HudElement;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import io.github.gigmdjh.compatmod.capri.CapriClient;
 import io.github.gigmdjh.compatmod.capri.CapriSetup;
 import io.github.gigmdjh.compatmod.capri.CapriState;
 import net.minecraft.client.Minecraft;
@@ -29,7 +30,7 @@ public abstract class CapriScannerHudMixin {
         if (preview || box == null || mc.player == null || !CapriState.has(mc.player)) {
             return box;
         }
-        boolean selected = CapriScannerSelectMixin.compatmod$capriSelected;
+        boolean selected = CapriClient.scannerSelected;
         int x = box.x0();
         int y = box.y1() + 3;
         int w = Math.max(90, box.x1() - box.x0());

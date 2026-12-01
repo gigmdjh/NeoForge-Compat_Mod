@@ -2,6 +2,7 @@ package io.github.gigmdjh.compatmod.mixin.chromeware.capri;
 
 import com.chromeware.netrunning.Quickhack;
 import io.github.gigmdjh.compatmod.capri.CapriChatScreen;
+import io.github.gigmdjh.compatmod.capri.CapriClient;
 import io.github.gigmdjh.compatmod.capri.CapriState;
 import net.minecraft.client.Minecraft;
 import net.neoforged.neoforge.client.event.InputEvent;
@@ -30,9 +31,6 @@ public abstract class CapriScannerSelectMixin {
     @Shadow
     public static native int selectedIndex();
 
-    /** 카프리 샤드가 선택된 상태인지 (HUD 쪽 믹스인도 읽는다) */
-    public static boolean compatmod$capriSelected;
-
     @Inject(method = "scroll", at = @At("HEAD"), cancellable = true, remap = false)
     private static void compatmod$scroll(InputEvent.MouseScrollingEvent event, CallbackInfo ci) {
         Minecraft mc = Minecraft.getInstance();
@@ -40,20 +38,20 @@ public abstract class CapriScannerSelectMixin {
             return;
         }
         if (!CapriState.has(mc.player)) {
-            compatmod$capriSelected = false;
+            CapriClient.scannerSelected = false;
             return;
         }
         int dir = -(int) Math.signum(event.getScrollDeltaY()); // 휠을 내리면 +1 (원래 동작과 같다)
         int n = programs().size();
-        if (compatmod$capriSelected) {
+        if (CapriClient.scannerSelected) {
             event.setCanceled(true);
             if (dir < 0) {
-                compatmod$capriSelected = false;
+                CapriClient.scannerSelected = false;
             }
             ci.cancel();
         } else if (dir > 0 && (n == 0 || selectedIndex() == n - 1)) {
             event.setCanceled(true);
-            compatmod$capriSelected = true;
+            CapriClient.scannerSelected = true;
             ci.cancel();
         }
     }
@@ -62,7 +60,7 @@ public abstract class CapriScannerSelectMixin {
     @Inject(method = "upload", at = @At("HEAD"), cancellable = true, remap = false)
     private static void compatmod$talk(CallbackInfo ci) {
         Minecraft mc = Minecraft.getInstance();
-        if (compatmod$capriSelected && CapriState.has(mc.player)) {
+        if (CapriClient.scannerSelected && CapriState.has(mc.player)) {
             CapriChatScreen.open();
             ci.cancel();
         }
@@ -70,6 +68,6 @@ public abstract class CapriScannerSelectMixin {
 
     @Inject(method = {"toggle", "close"}, at = @At("HEAD"), remap = false)
     private static void compatmod$reset(CallbackInfo ci) {
-        compatmod$capriSelected = false;
+        CapriClient.scannerSelected = false;
     }
 }

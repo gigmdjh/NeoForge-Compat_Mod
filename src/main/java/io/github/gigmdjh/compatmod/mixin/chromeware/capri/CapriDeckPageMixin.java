@@ -125,7 +125,7 @@ public abstract class CapriDeckPageMixin {
         if (!hover) {
             return original;
         }
-        List<Component> tooltip = new ArrayList<>(original);
+        List<Component> tooltip = original == null ? new ArrayList<>() : new ArrayList<>(original);
         tooltip.add(Component.translatable("item.compatmod.capri_chip"));
         tooltip.add(Component.translatable(mode == 2 ? "screen.compatmod.capri.hint_remove" : "screen.compatmod.capri.hint_insert"));
         return tooltip;
