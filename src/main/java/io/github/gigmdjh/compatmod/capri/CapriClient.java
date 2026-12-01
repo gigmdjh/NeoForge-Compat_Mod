@@ -16,6 +16,7 @@ import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4f;
 
@@ -47,6 +48,19 @@ public final class CapriClient {
             }
         }
         return false;
+    }
+
+    /** 사이버덱이 켜져 있는 동안 칩을 꽂은 내 주변에 분홍 전기 */
+    @SubscribeEvent
+    public static void onClientTick(ClientTickEvent.Post event) {
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer player = mc.player;
+        if (player == null || mc.isPaused() || !CapriState.has(player) || !CompatMod.isLoaded("chromeware")) {
+            return;
+        }
+        if (CapriDeckFx.deckActive()) {
+            CapriDeckFx.spawn(mc, player);
+        }
     }
 
     @SubscribeEvent
