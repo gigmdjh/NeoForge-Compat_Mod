@@ -6,6 +6,8 @@
   "message.compatmod.capri.installed": "Capri has taken the deck.",
   "message.compatmod.capri.possessed": "Capri has taken your body! The deck fires on its own... you have 30 seconds.",
   "message.compatmod.capri.released": "Capri let go.",
+  "message.compatmod.capri.no_slot": "The chip needs a free Cyberdeck slot.",
+  "tooltip.compatmod.capri_chip.slot": "Takes up one Cyberdeck shard slot.",
   "message.compatmod.capri.removed": "The Capri chip was pulled out.",
   "message.compatmod.capri.not_installed": "No Capri chip is installed.",
   "death.attack.compatmod.capri_overload": "%1$s's nervous system burned out under Capri's overload",

@@ -40,6 +40,10 @@ public final class CapriActions {
             player.displayClientMessage(Component.translatable("message.compatmod.capri.no_deck"), true);
             return false;
         }
+        if (com.chromeware.netrunning.Netrunning.state(player).programs().size() >= com.chromeware.netrunning.DeckState.SLOTS) {
+            player.displayClientMessage(Component.translatable("message.compatmod.capri.no_slot"), true);
+            return false;
+        }
         if (!CapriChromeware.enoughCapacity(player)) {
             CapriPossession.start(player);
             return false;

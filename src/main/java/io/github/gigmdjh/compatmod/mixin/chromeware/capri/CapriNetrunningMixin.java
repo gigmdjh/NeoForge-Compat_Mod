@@ -18,6 +18,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class CapriNetrunningMixin {
     private static final int UNLIMITED = 100_000;
 
+    /** 칩이 프로그램 슬롯 하나를 차지하므로, 칩을 꽂은 동안은 프로그램을 슬롯-1개까지만 설치할 수 있다. */
+    @Inject(method = "installProgram", at = @At("HEAD"), cancellable = true, remap = false)
+    private static void compatmod$chipTakesSlot(Player player, net.minecraft.world.item.ItemStack stack,
+                                                CallbackInfoReturnable<Boolean> cir) {
+        if (CapriState.has(player)
+                && com.chromeware.netrunning.Netrunning.state(player).programs().size() >= com.chromeware.netrunning.DeckState.SLOTS - 1) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.compatmod.capri.no_slot"), true);
+            cir.setReturnValue(false);
+        }
+    }
+
     @ModifyReturnValue(method = "maximum", at = @At("RETURN"), remap = false)
     private static int compatmod$maxRam(int original, Player player) {
         return CapriState.has(player) ? UNLIMITED : original;
