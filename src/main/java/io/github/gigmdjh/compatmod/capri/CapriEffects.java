@@ -15,7 +15,7 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
-/** 카프리 칩의 분홍색 전기 이펙트와 과부하 사망 */
+/** 카프리 칩의 분홍색 전기 이펙트와 과부하 */
 public final class CapriEffects {
     private static final ResourceKey<DamageType> OVERLOAD = ResourceKey.create(Registries.DAMAGE_TYPE,
             ResourceLocation.fromNamespaceAndPath(CompatMod.MOD_ID, "capri_overload"));

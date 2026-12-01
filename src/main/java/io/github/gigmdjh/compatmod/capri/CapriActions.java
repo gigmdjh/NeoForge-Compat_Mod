@@ -24,7 +24,7 @@ public final class CapriActions {
     }
 
     /**
-     * 칩을 꽂는다. 조건이 맞으면 {@code chip}을 하나 소모한다. 용량이 모자라면 과부하로 사망하고 칩은 남는다.
+     * 칩을 꽂는다. 조건이 맞으면 {@code chip}을 하나 소모한다. 용량이 모자라면 카프리에게 몸을 빼앗기고(사이버덱 남발) 칩은 남는다.
      * @return 장착에 성공했으면 true
      */
     public static boolean install(ServerPlayer player, ItemStack chip) {
@@ -41,7 +41,7 @@ public final class CapriActions {
             return false;
         }
         if (!CapriChromeware.enoughCapacity(player)) {
-            CapriEffects.overload(player);
+            CapriPossession.start(player);
             return false;
         }
         CapriState.set(player, true);
