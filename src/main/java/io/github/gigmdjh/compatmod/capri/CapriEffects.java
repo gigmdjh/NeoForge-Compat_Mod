@@ -24,6 +24,24 @@ public final class CapriEffects {
     private CapriEffects() {
     }
 
+    /**
+     * Chromeware의 전기 이펙트(쇼트 서킷 번개)를 그대로 쓴다. 색은 {@code CapriHackFxMixin}이 칩을 꽂은 시전자의 이펙트를 분홍으로 바꾼다.
+     * @param chain true면 시전자에서 대상으로 이어지는 번개, false면 대상 몸에 감기는 번개
+     */
+    public static void bolt(net.minecraft.world.entity.Entity from, net.minecraft.world.entity.Entity to, boolean chain) {
+        if (!CompatMod.isLoaded("chromeware")) {
+            return;
+        }
+        try {
+            int hack = com.chromeware.netrunning.Quickhack.SHORT_CIRCUIT.ordinal();
+            var fx = new com.chromeware.netrunning.HackFx.Fx(chain ? com.chromeware.netrunning.HackFx.CHAIN : com.chromeware.netrunning.HackFx.LAND,
+                    hack, from.getId(), to.getId(), chain ? 0 : 12);
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntityAndSelf(from, fx);
+        } catch (RuntimeException | LinkageError e) {
+            CompatMod.LOGGER.warn("Chromeware electric effect unavailable", e);
+        }
+    }
+
     /** 한 점에 분홍 전기 입자 하나를 찍는다. */
     public static void spark(ServerLevel level, Vec3 pos) {
         level.sendParticles(PINK, pos.x, pos.y, pos.z, 1, 0.0, 0.0, 0.0, 0.0);
@@ -54,6 +72,7 @@ public final class CapriEffects {
     public static void accepted(ServerPlayer player) {
         ServerLevel level = player.serverLevel();
         arcs(level, player.position().add(0, 1.0, 0), 6);
+        bolt(player, player, false);
         level.playSound(null, player.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.8f, 1.6f);
     }
 
@@ -73,6 +92,7 @@ public final class CapriEffects {
     public static void shock(ServerPlayer player, float amount) {
         ServerLevel level = player.serverLevel();
         arcs(level, player.position().add(0, 1.0, 0), 8);
+        bolt(player, player, false);
         level.playSound(null, player.blockPosition(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.5f, 1.8f);
         var holder = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(OVERLOAD);
         float safe = Math.min(amount, Math.max(0.0f, player.getHealth() - 1.0f));

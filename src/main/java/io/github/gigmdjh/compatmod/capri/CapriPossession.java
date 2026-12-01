@@ -119,6 +119,7 @@ public final class CapriPossession {
             // 일부 퀵핵은 특정 대상에서 실패할 수 있다. 다음 발사로 넘어간다.
         }
         CapriEffects.arcs(level, target.position().add(0, target.getBbHeight() * 0.5, 0), 3);
+        CapriEffects.bolt(player, target, true);
     }
 
     @SubscribeEvent

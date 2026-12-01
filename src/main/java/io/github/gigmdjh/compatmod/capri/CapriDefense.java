@@ -73,7 +73,7 @@ public final class CapriDefense {
             if (t < 0.0) {
                 continue;
             }
-            stop(level, projectile, position.add(velocity.scale(t)));
+            stop(level, player, projectile, position.add(velocity.scale(t)));
         }
     }
 
@@ -94,8 +94,9 @@ public final class CapriDefense {
         return t >= 0.0 && t <= 1.0 ? t : -1.0;
     }
 
-    private static void stop(ServerLevel level, Projectile projectile, Vec3 at) {
+    private static void stop(ServerLevel level, ServerPlayer player, Projectile projectile, Vec3 at) {
         CapriEffects.arcs(level, at, 4);
+        CapriEffects.bolt(player, projectile, false);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.35f, 1.8f);
         if (projectile instanceof AbstractHurtingProjectile) {
             projectile.discard(); // 스스로 가속하는 투사체는 멈춰도 다시 날아간다
@@ -121,7 +122,7 @@ public final class CapriDefense {
         }
         event.setCanceled(true);
         if (projectile.level() instanceof ServerLevel level) {
-            stop(level, projectile, projectile.position());
+            stop(level, player, projectile, projectile.position());
         }
     }
 
@@ -143,9 +144,8 @@ public final class CapriDefense {
         LAST_COUNTER.put(player.getUUID(), now);
         event.setCanceled(true); // 공격 무시
 
-        Vec3 from = player.position().add(0, player.getBbHeight() * 0.6, 0);
         Vec3 to = attacker.position().add(0, attacker.getBbHeight() * 0.5, 0);
-        arcBetween(level, from, to);
+        CapriEffects.bolt(player, attacker, true);
         CapriEffects.arcs(level, to, 5);
         level.playSound(null, attacker.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 0.5f, 1.7f);
         var holder = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(OVERLOAD);
@@ -157,17 +157,6 @@ public final class CapriDefense {
                 || source.is(DamageTypes.PLAYER_ATTACK)
                 || source.is(DamageTypes.MOB_ATTACK_NO_AGGRO)
                 || source.is(DamageTypes.STING);
-    }
-
-    /** 두 점 사이를 분홍 입자로 이은 지그재그 번개 */
-    private static void arcBetween(ServerLevel level, Vec3 from, Vec3 to) {
-        Vec3 delta = to.subtract(from);
-        int steps = Math.max(4, (int) (delta.length() * 3));
-        for (int i = 0; i <= steps; i++) {
-            Vec3 p = from.add(delta.scale(i / (double) steps))
-                    .add(level.random.nextGaussian() * 0.12, level.random.nextGaussian() * 0.12, level.random.nextGaussian() * 0.12);
-            CapriEffects.spark(level, p);
-        }
     }
 
     @SubscribeEvent
