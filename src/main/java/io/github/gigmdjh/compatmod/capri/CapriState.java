@@ -22,6 +22,14 @@ public final class CapriState {
                     .copyOnDeath()
                     .build());
 
+    /** 카프리와의 호감도 (-50 ~ 100, 10당 하트 1개). MCA의 하트 방식을 따른다. */
+    public static final Supplier<AttachmentType<Integer>> HEARTS = TYPES.register("capri_hearts",
+            () -> AttachmentType.builder(() -> 0)
+                    .serialize(Codec.INT)
+                    .sync(ByteBufCodecs.VAR_INT)
+                    .copyOnDeath()
+                    .build());
+
     private CapriState() {
     }
 
@@ -31,5 +39,13 @@ public final class CapriState {
 
     public static void set(Player player, boolean value) {
         player.setData(INSTALLED, value);
+    }
+
+    public static int hearts(Player player) {
+        return player == null ? 0 : player.getData(HEARTS);
+    }
+
+    public static void setHearts(Player player, int value) {
+        player.setData(HEARTS, Math.max(-50, Math.min(100, value)));
     }
 }

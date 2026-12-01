@@ -33,7 +33,10 @@ public final class CapriSetup {
     }
 
     private static void onPayloads(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToServer(CapriRequest.TYPE, CapriRequest.CODEC, CapriRequest::handle);
+        var registrar = event.registrar("1");
+        registrar.playToServer(CapriRequest.TYPE, CapriRequest.CODEC, CapriRequest::handle);
+        registrar.playToServer(CapriTalkRequest.TYPE, CapriTalkRequest.CODEC, CapriTalkRequest::handle);
+        registrar.playToClient(CapriTalkReply.TYPE, CapriTalkReply.CODEC, CapriTalkReply::handle);
     }
 
     private static void onCreativeTab(BuildCreativeModeTabContentsEvent event) {

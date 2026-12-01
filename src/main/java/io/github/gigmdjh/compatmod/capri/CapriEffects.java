@@ -68,4 +68,16 @@ public final class CapriEffects {
             player.kill();
         }
     }
+
+    /** 카프리가 짜증나서 주는 가벼운 전기 충격 (죽지는 않는다) */
+    public static void shock(ServerPlayer player, float amount) {
+        ServerLevel level = player.serverLevel();
+        arcs(level, player.position().add(0, 1.0, 0), 8);
+        level.playSound(null, player.blockPosition(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.5f, 1.8f);
+        var holder = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(OVERLOAD);
+        float safe = Math.min(amount, Math.max(0.0f, player.getHealth() - 1.0f));
+        if (safe > 0.0f) {
+            player.hurt(new DamageSource(holder), safe);
+        }
+    }
 }
