@@ -26,6 +26,8 @@ dependencies {
     def chromeware = file('libs/chromeware-1.3.0.jar')
     if (chromeware.exists()) {
         compileOnly files(chromeware)
+    } else {
+        logger.warn("WARNING: libs/chromeware-1.3.0.jar not found. Copy the Chromeware jar there, otherwise compileJava fails with 'package com.chromeware... does not exist'.")
     }
 }
 
