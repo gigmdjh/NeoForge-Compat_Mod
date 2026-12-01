@@ -36,9 +36,14 @@ public final class CapriBonus {
         return 3.0 + 2.0 * level;
     }
 
-    /** 퀵핵 인간성 소모 배율: 3배 -> 최소 2배 (호감도가 높을수록 부담이 줄어든다) */
+    /** 퀵핵 인간성 소모 배율: 3배 -> 최소 1배 (호감도가 높을수록 부담이 줄어든다) */
     public static double humanityCostFactor(double level) {
-        return 3.0 - level;
+        return 3.0 - 2.0 * level;
+    }
+
+    /** 칩을 꽂는 동안의 영구 인간성 손실(%): 15 -> 최소 5 */
+    public static double permanentLoss(double level) {
+        return 15.0 - 10.0 * level;
     }
 
     /** 근접 반격 고정 피해: 6 -> 최대 12 */

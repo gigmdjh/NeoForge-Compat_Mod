@@ -14,11 +14,10 @@ import org.spongepowered.asm.mixin.injection.At;
 @Pseudo
 @Mixin(targets = "com.chromeware.humanity.Humanity", remap = false)
 public abstract class CapriHumanityMixin {
-    private static final double PERMANENT_LOSS = 15.0;
 
     @ModifyReturnValue(method = "chrome", at = @At("RETURN"), remap = false)
     private static double compatmod$permanentLoss(double original, Player player) {
-        return CapriState.has(player) ? original + PERMANENT_LOSS : original;
+        return CapriState.has(player) ? original + CapriBonus.permanentLoss(CapriBonus.level(player)) : original;
     }
 
     @ModifyReturnValue(method = "strainDecayPerTick", at = @At("RETURN"), remap = false)
