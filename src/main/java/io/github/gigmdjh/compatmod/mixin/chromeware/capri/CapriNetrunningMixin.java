@@ -18,6 +18,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(targets = "com.chromeware.netrunning.Netrunning", remap = false)
 public abstract class CapriNetrunningMixin {
     private static final int UNLIMITED = 100_000;
+    /** 클라이언트 화면은 RAM 칸을 최대치만큼 그리므로, 무제한 값을 그대로 넘기면 화면이 멈춘다. 표시용으로 작은 값만 준다. */
+    private static final int CLIENT_DISPLAY = 24;
+
+    private static boolean compatmod$client(Player player) {
+        return player.level().isClientSide();
+    }
 
     /** 칩이 프로그램 슬롯 하나를 차지하므로, 칩을 꽂은 동안은 프로그램을 슬롯-1개까지만 설치할 수 있다. */
     @Inject(method = "installProgram", at = @At("HEAD"), cancellable = true, remap = false)
@@ -32,12 +38,12 @@ public abstract class CapriNetrunningMixin {
 
     @ModifyReturnValue(method = "maximum", at = @At("RETURN"), remap = false)
     private static int compatmod$maxRam(int original, Player player) {
-        return CapriState.has(player) ? UNLIMITED : original;
+        return CapriState.has(player) ? (compatmod$client(player) ? CLIENT_DISPLAY : UNLIMITED) : original;
     }
 
     @ModifyReturnValue(method = "available", at = @At("RETURN"), remap = false)
     private static double compatmod$availableRam(double original, Player player) {
-        return CapriState.has(player) ? (double) UNLIMITED : original;
+        return CapriState.has(player) ? (double) (compatmod$client(player) ? CLIENT_DISPLAY : UNLIMITED) : original;
     }
 
     /** RAM을 쓰지 않고 항상 성공한다. */

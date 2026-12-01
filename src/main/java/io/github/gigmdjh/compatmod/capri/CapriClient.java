@@ -63,8 +63,22 @@ public final class CapriClient {
         }
     }
 
+    private static boolean renderFailed;
+
     @SubscribeEvent
     public static void onRender(RenderLevelStageEvent event) {
+        if (renderFailed) {
+            return;
+        }
+        try {
+            render(event);
+        } catch (RuntimeException e) {
+            renderFailed = true; // 한 번 실패하면 끄고 게임은 계속 돌아간다
+            CompatMod.LOGGER.error("Capri pixel render failed, disabling it", e);
+        }
+    }
+
+    private static void render(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
             return;
         }

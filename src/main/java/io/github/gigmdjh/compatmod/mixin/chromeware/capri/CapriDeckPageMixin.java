@@ -113,13 +113,11 @@ public abstract class CapriDeckPageMixin {
         int x = mode == 2 ? LEFT : RIGHT;
         int y = TOP + row * ROW;
         boolean hover = compatmod$hit(mx, my, x, row);
-        int border = hover ? 0xFFFF7AD0 : 0xFFD0409A;
-        graphics.fill(x - 1, y - 1, x + WIDTH + 1, y + HEIGHT + 1, border);
-        graphics.fill(x, y, x + WIDTH, y + HEIGHT, 0xE01A0A14);
+        ui.box(graphics, x, y, WIDTH, HEIGHT, ui.edge("capri_shard", hover, false, false), PonderUi.BACKGROUND, 0);
         graphics.renderItem(new ItemStack(CapriSetup.CAPRI_CHIP.get()), x + 1, y);
-        graphics.drawString(font, Component.translatable("item.compatmod.capri_chip"), x + 22, y + 4, 0xFFFF8AD8, false);
+        ui.text(graphics, font, Component.translatable("item.compatmod.capri_chip"), x + 22, y + 4, PonderUi.TEXT);
         Component tag = Component.translatable(mode == 2 ? "screen.compatmod.capri.installed" : "screen.compatmod.capri.insert");
-        graphics.drawString(font, tag, x + WIDTH - 4 - font.width(tag), y + 4, 0xFFE8E8E8, false);
+        ui.text(graphics, font, tag, x + WIDTH - 4 - font.width(tag), y + 4, PonderUi.FAINT);
         if (!hover) {
             return original;
         }
