@@ -1,10 +1,12 @@
 package io.github.gigmdjh.compatmod;
 
 import com.mojang.logging.LogUtils;
+import io.github.gigmdjh.compatmod.event.mca.MCACapitalMonarchyCommands;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
 @Mod(CompatMod.MOD_ID)
@@ -15,6 +17,10 @@ public class CompatMod {
     public CompatMod(IEventBus modEventBus) {
         modEventBus.addListener(this::commonSetup);
         io.github.gigmdjh.compatmod.capri.CapriSetup.register(modEventBus);
+
+        // Register this directly on the game event bus so the MCA command is always attached
+        // to the same RegisterCommandsEvent dispatcher as MCA Capitals' own commands.
+        NeoForge.EVENT_BUS.addListener(MCACapitalMonarchyCommands::onRegisterCommands);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

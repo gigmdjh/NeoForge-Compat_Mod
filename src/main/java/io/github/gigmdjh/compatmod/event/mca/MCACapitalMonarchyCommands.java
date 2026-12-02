@@ -7,16 +7,17 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 import java.lang.reflect.Method;
 import java.util.Collection;
 import java.util.UUID;
 
-@EventBusSubscriber(modid = CompatMod.MOD_ID)
+/**
+ * MCA Capitals의 /capitalfounding 명령에 군주제 거부 취소 기능을 추가한다.
+ * CompatMod에서 NeoForge 게임 이벤트 버스에 직접 등록한다.
+ */
 public final class MCACapitalMonarchyCommands {
     private static final String MCA_CAPITALS_ID = "mcacapitals";
     private static final String CAPITAL_MANAGER =
@@ -38,17 +39,17 @@ public final class MCACapitalMonarchyCommands {
     private MCACapitalMonarchyCommands() {
     }
 
-    @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         if (!ModList.get().isLoaded(MCA_CAPITALS_ID)) {
             return;
         }
 
-        // MCA Capitals가 이미 등록한 /capitalfounding 명령 트리에 하위 명령을 추가한다.
+        // Brigadier merges nodes with the same literal, preserving MCA's existing subcommands.
+        // Match MCA's existing command permissions; its claimself/appoint/reject commands
+        // do not require OP level 2.
         event.getDispatcher().register(
                 Commands.literal("capitalfounding")
                         .then(Commands.literal("unreject")
-                                .requires(source -> source.hasPermission(2))
                                 .executes(context -> cancelRejection(context.getSource(), null))
                                 .then(Commands.argument("capitalId", StringArgumentType.word())
                                         .executes(context -> cancelRejection(
@@ -58,6 +59,7 @@ public final class MCACapitalMonarchyCommands {
                                 )
                         )
         );
+        CompatMod.LOGGER.info("[{}] MCA Capitals /capitalfounding unreject 명령 등록 완료", CompatMod.MOD_ID);
     }
 
     private static int cancelRejection(CommandSourceStack source, String rawCapitalId) {
@@ -92,7 +94,7 @@ public final class MCACapitalMonarchyCommands {
             }
         } else {
             if (!(source.getEntity() instanceof ServerPlayer player)) {
-                return fail(source, "플레이어는 수도 안에서 실행하거나 Capital UUID를 지정해야 합니다.");
+                return fail(source, "플레이어는 MCA 마을 안에서 실행하거나 Capital UUID를 지정해야 합니다.");
             }
 
             VillageInfo village = findVillageForPlayer(level, player.getUUID());
@@ -219,7 +221,6 @@ public final class MCACapitalMonarchyCommands {
             service.getMethod("addEntry", ServerLevel.class, record, String.class)
                     .invoke(null, level, capital, entry);
         } catch (ReflectiveOperationException | LinkageError exception) {
-            // 연대기 기록은 부가 기능이다. 핵심 상태 변경 및 저장은 계속 진행한다.
             CompatMod.LOGGER.debug("[{}] MCA Capital 연대기 기록을 건너뜁니다.",
                     CompatMod.MOD_ID, exception);
         }

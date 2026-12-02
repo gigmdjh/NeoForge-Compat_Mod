@@ -1,3 +1,4 @@
 {
-  "buildingType.factory": "공장"
+  "buildingType.factory": "공장",
+  "tag.block.compatmod.create_factory_machines": "Create 기계"
 }

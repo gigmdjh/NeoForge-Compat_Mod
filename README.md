@@ -63,12 +63,19 @@ gradle wrapper      # 처음 한 번 (gradlew 생성)
 한국어가 없던 모드에 번역 추가: Chromeware, Cinematic Interactions, Cinematic Interactions: Create, Let It Walk, Create: Frostworks, Accessories. 나머지 모드는 jar가 있어야 추가할 수 있음.
 
 ### MCA Blueprint + Create (공장 건물 자동 인식)
-MCA Blueprint가 건물을 스캔할 때 아래 Create 생산·가공 블록 중 **하나 이상**이 구조 안에 있으면 건물 유형을 `factory`(공장)로 판정합니다.
+MCA Blueprint가 건물을 스캔할 때 아래 Create 생산·가공 블록 중 **하나 이상**이 구조 안에 있으면 건물 유형을 `factory`(공장)로 판정합니다. 지도와 카탈로그 아이콘은 Create의 Mechanical Press(압착기) 아이템을 사용하며, 필요 블록 표시는 `Create 기계`로 한국어 현지화합니다.
 - 가공·생산: Mechanical Press, Mechanical Mixer, Mechanical Crafter, Crushing Wheel, Millstone, Deployer, Mechanical Drill, Mechanical Saw
 - 농업·기계 작업: Mechanical Harvester, Mechanical Plough, Mechanical Roller, Mechanical Arm
 - 처리·물류: Encased Fan, Mechanical Pump, Spout, Basin, Depot, Packager, Repackager
 - MCA가 읽는 `data/compatmod/building_types/factory.json`과 `create_factory_machines` 블록 태그로 등록하며, MCA 내부 코드를 Mixin으로 변경하지 않음
 - Create가 설치되지 않은 환경에서는 해당 블록이 존재하지 않으므로 공장 판정이 발생하지 않음
+
+### MCA Capitals 군주제 거부 취소 명령어
+MCA Capitals에서 왕실 두루마리의 **Remain Ungoverned**를 선택해 군주제를 거부한 수도의 결정을 취소합니다.
+- 현재 플레이어가 주민으로 등록된 MCA 마을에서 실행: `/capitalfounding unreject`
+- 다른 수도를 지정: `/capitalfounding unreject <capitalId>`
+- MCA Capitals가 설치된 경우에만 명령어가 등록되며, MCA의 기존 founding 명령들과 동일하게 별도 OP 제한을 두지 않음
+- `monarchyRejected`를 해제하고 수도 데이터를 저장합니다. 수도는 미지정(PENDING) 상태를 유지하며, 다음 정기 검사에서 기존 왕실 두루마리가 없고 주변에 플레이어가 있으면 새 두루마리가 발급됩니다.
 
 ### MCA Capitals 군주제 거부 취소 명령어
 MCA Capitals에서 왕실 두루마리의 **Remain Ungoverned**를 선택해 군주제를 거부한 수도의 결정을 취소합니다.

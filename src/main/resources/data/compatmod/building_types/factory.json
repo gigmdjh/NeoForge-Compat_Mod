@@ -2,6 +2,9 @@
   "color": "ffb58a55",
   "visible": true,
   "priority": 20,
+  "icon": true,
+  "iconU": -1,
+  "iconV": -1,
   "blocks": {
     "#compatmod:create_factory_machines": 1
   }

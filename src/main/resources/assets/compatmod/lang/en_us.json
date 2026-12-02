@@ -1,3 +1,4 @@
 {
-  "buildingType.factory": "Factory"
+  "buildingType.factory": "Factory",
+  "tag.block.compatmod.create_factory_machines": "Create production machinery"
 }

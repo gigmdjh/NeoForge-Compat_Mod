@@ -28,6 +28,8 @@
     "iris.IrisNightVisionMixin",
     "cinecreate.GripMixin",
     "mca.ColorBlindnessOpticsMixin",
+    "mca.factory.MCAFactoryMapPressIconMixin",
+    "mca.factory.MCAFactoryCatalogPressIconMixin",
     "chromeware.capri.CapriScannerMixin",
     "chromeware.capri.CapriScanModeMixin",
     "chromeware.capri.CapriScannerSelectMixin",
