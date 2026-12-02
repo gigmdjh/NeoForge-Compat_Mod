@@ -50,7 +50,7 @@ public final class CapriPossession {
         }
         ACTIVE.put(player.getUUID(), DURATION_TICKS);
         ServerLevel level = player.serverLevel();
-        CapriEffects.arcs(level, player.position().add(0, 1.0, 0), 18);
+        CapriEffects.bolt(player, player, false);
         level.playSound(null, player.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 0.7f, 1.6f);
         player.displayClientMessage(Component.translatable("message.compatmod.capri.possessed"), false);
     }
@@ -70,7 +70,7 @@ public final class CapriPossession {
         }
         ServerLevel level = player.serverLevel();
         if (left % 4 == 0) {
-            CapriEffects.arcs(level, player.position().add(0, 1.0, 0), 2);
+            CapriEffects.bolt(player, player, false);
         }
         if (left % FIRE_INTERVAL == 0) {
             fire(player, level);
@@ -118,7 +118,6 @@ public final class CapriPossession {
         } catch (RuntimeException ignored) {
             // 일부 퀵핵은 특정 대상에서 실패할 수 있다. 다음 발사로 넘어간다.
         }
-        CapriEffects.arcs(level, target.position().add(0, target.getBbHeight() * 0.5, 0), 3);
         CapriEffects.bolt(player, target, true);
     }
 
