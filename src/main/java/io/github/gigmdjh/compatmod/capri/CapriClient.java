@@ -107,7 +107,8 @@ public final class CapriClient {
     }
 
     private static void hideFromView(LocalPlayer player, Camera camera) {
-        Vec3 look = camera.getLookVector().normalize();
+        var cameraLook = camera.getLookVector();
+        Vec3 look = new Vec3(cameraLook.x(), cameraLook.y(), cameraLook.z()).normalize();
         Vec3 right = look.cross(new Vec3(0, 1, 0)).normalize();
         if (right.lengthSqr() < 1.0e-5) {
             right = new Vec3(1, 0, 0);
@@ -134,7 +135,9 @@ public final class CapriClient {
         double distanceSqr = toImage.lengthSqr();
 
         if (CapriState.hearts(player) < HIDE_HEARTS_THRESHOLD && distanceSqr > 1.0e-5) {
-            double facing = camera.getLookVector().normalize().dot(toImage.normalize());
+            var cameraLook = camera.getLookVector();
+            Vec3 look = new Vec3(cameraLook.x(), cameraLook.y(), cameraLook.z()).normalize();
+            double facing = look.dot(toImage.normalize());
             if (facing > VIEW_DOT_THRESHOLD && distanceSqr < 144.0) {
                 lookedAtTicks++;
                 if (lookedAtTicks >= LOOK_HIDE_TICKS) {

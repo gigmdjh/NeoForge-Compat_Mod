@@ -2,6 +2,7 @@ package io.github.gigmdjh.compatmod.capri;
 
 import io.github.gigmdjh.compatmod.CompatMod;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -10,6 +11,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.phys.Vec3;
 
 /** 카프리 칩의 전기 이펙트와 과부하 */
 public final class CapriEffects {
@@ -35,6 +37,19 @@ public final class CapriEffects {
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntityAndSelf(from, fx);
         } catch (RuntimeException | LinkageError e) {
             CompatMod.LOGGER.warn("Chromeware electric effect unavailable", e);
+        }
+    }
+
+    /** 대화할 때 카프리 주변에 짧은 전기 아크 입자를 표시한다. */
+    public static void arcs(ServerLevel level, Vec3 center, int count) {
+        int particles = Math.max(1, Math.min(count, 8));
+        for (int i = 0; i < particles; i++) {
+            double angle = level.random.nextDouble() * Math.PI * 2.0;
+            double radius = 0.25 + level.random.nextDouble() * 0.45;
+            double x = center.x + Math.cos(angle) * radius;
+            double y = center.y + level.random.nextDouble() * 0.8 - 0.3;
+            double z = center.z + Math.sin(angle) * radius;
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, y, z, 1, 0.02, 0.03, 0.02, 0.01);
         }
     }
 
