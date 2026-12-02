@@ -95,7 +95,6 @@ public final class CapriDefense {
     }
 
     private static void stop(ServerLevel level, ServerPlayer player, Projectile projectile, Vec3 at) {
-        CapriEffects.arcs(level, at, 4);
         CapriEffects.bolt(player, projectile, false);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.35f, 1.8f);
         if (projectile instanceof AbstractHurtingProjectile) {
@@ -146,7 +145,6 @@ public final class CapriDefense {
 
         Vec3 to = attacker.position().add(0, attacker.getBbHeight() * 0.5, 0);
         CapriEffects.bolt(player, attacker, true);
-        CapriEffects.arcs(level, to, 5);
         level.playSound(null, attacker.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 0.5f, 1.7f);
         var holder = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(OVERLOAD);
         attacker.hurt(new DamageSource(holder, player), CapriBonus.counterDamage(CapriBonus.level(player)));
