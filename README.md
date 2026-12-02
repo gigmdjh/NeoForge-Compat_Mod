@@ -67,7 +67,7 @@ MCA Blueprint가 건물을 스캔할 때 아래 Create 생산·가공 블록 중
 - 가공·생산: Mechanical Press, Mechanical Mixer, Mechanical Crafter, Crushing Wheel, Millstone, Deployer, Mechanical Drill, Mechanical Saw
 - 농업·기계 작업: Mechanical Harvester, Mechanical Plough, Mechanical Roller, Mechanical Arm
 - 처리·물류: Encased Fan, Mechanical Pump, Spout, Basin, Depot, Packager, Repackager
-- MCA가 읽는 `data/compatmod/building_types/factory.json`과 `create_factory_machines` 블록 태그로 등록하며, MCA 내부 코드를 Mixin으로 변경하지 않음
+- 판정은 `data/compatmod/building_types/factory.json`과 `create_factory_machines` 블록 태그로 등록하고, 지도/카탈로그의 아이콘만 클라이언트 Mixin으로 압착기 아이템으로 표시
 - Create가 설치되지 않은 환경에서는 해당 블록이 존재하지 않으므로 공장 판정이 발생하지 않음
 
 ### MCA Capitals 군주제 거부 취소 명령어
@@ -75,13 +75,6 @@ MCA Capitals에서 왕실 두루마리의 **Remain Ungoverned**를 선택해 군
 - 현재 플레이어가 주민으로 등록된 MCA 마을에서 실행: `/capitalfounding unreject`
 - 다른 수도를 지정: `/capitalfounding unreject <capitalId>`
 - MCA Capitals가 설치된 경우에만 명령어가 등록되며, MCA의 기존 founding 명령들과 동일하게 별도 OP 제한을 두지 않음
-- `monarchyRejected`를 해제하고 수도 데이터를 저장합니다. 수도는 미지정(PENDING) 상태를 유지하며, 다음 정기 검사에서 기존 왕실 두루마리가 없고 주변에 플레이어가 있으면 새 두루마리가 발급됩니다.
-
-### MCA Capitals 군주제 거부 취소 명령어
-MCA Capitals에서 왕실 두루마리의 **Remain Ungoverned**를 선택해 군주제를 거부한 수도의 결정을 취소합니다.
-- 현재 플레이어가 주민으로 등록된 MCA 마을에서 실행: `/capitalfounding unreject`
-- 다른 수도를 지정: `/capitalfounding unreject <capitalId>`
-- OP 권한 레벨 2가 필요하며, MCA Capitals가 설치된 경우에만 명령어가 등록됨
 - `monarchyRejected`를 해제하고 수도 데이터를 저장합니다. 수도는 미지정(PENDING) 상태를 유지하며, 다음 정기 검사에서 기존 왕실 두루마리가 없고 주변에 플레이어가 있으면 새 두루마리가 발급됩니다.
 
 ### 카프리 칩 (Chromeware 사이버덱, `capri/*`)
