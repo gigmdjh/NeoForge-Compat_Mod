@@ -62,6 +62,13 @@ gradle wrapper      # 처음 한 번 (gradlew 생성)
 ### 한국어 번역 (`assets/<모드>/lang/ko_kr.json`)
 한국어가 없던 모드에 번역 추가: Chromeware, Cinematic Interactions, Cinematic Interactions: Create, Let It Walk, Create: Frostworks, Accessories. 나머지 모드는 jar가 있어야 추가할 수 있음.
 
+### MCA Capitals 군주제 거부 취소 명령어
+MCA Capitals에서 왕실 두루마리의 **Remain Ungoverned**를 선택해 군주제를 거부한 수도의 결정을 취소합니다.
+- 현재 플레이어가 주민으로 등록된 MCA 마을에서 실행: `/capitalfounding unreject`
+- 다른 수도를 지정: `/capitalfounding unreject <capitalId>`
+- OP 권한 레벨 2가 필요하며, MCA Capitals가 설치된 경우에만 명령어가 등록됨
+- `monarchyRejected`를 해제하고 수도 데이터를 저장합니다. 수도는 미지정(PENDING) 상태를 유지하며, 다음 정기 검사에서 기존 왕실 두루마리가 없고 주변에 플레이어가 있으면 새 두루마리가 발급됩니다.
+
 ### 카프리 칩 (Chromeware 사이버덱, `capri/*`)
 `compatmod:capri_chip` 아이템 추가(크리에이티브 도구 탭, 텍스처는 제공받은 카프리 칩 이미지).
 - 사이버덱이 이식되어 있고 최대 사이버웨어 용량이 200 이상이면 우클릭 시 칩이 소모되어 장착됨
