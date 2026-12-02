@@ -13,6 +13,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -21,8 +22,8 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4f;
 
 /**
- * 칩을 꽂은 본인에게만 보이는, 주변을 맴도는 카프리 픽셀 이미지.
- * 다른 플레이어에게는 그리지 않는다(내 화면에서 내 데이터만 확인).
+ * 칩 장착자에게만 보이는 카프리 픽셀 이미지.
+ * 주변의 몇 지점에 머물다가 가끔 순간이동한다. 호감도가 낮으면 시선을 느낀 뒤 숨는다.
  */
 @EventBusSubscriber(modid = CompatMod.MOD_ID, value = Dist.CLIENT)
 public final class CapriClient {
@@ -30,17 +31,23 @@ public final class CapriClient {
             ResourceLocation.fromNamespaceAndPath(CompatMod.MOD_ID, "textures/gui/capri_pixel.png");
     private static final float HEIGHT = 1.3f;
     private static final float WIDTH = HEIGHT * 156f / 256f;
+    private static final int HIDE_HEARTS_THRESHOLD = 30;
+    private static final int LOOK_HIDE_TICKS = 6; // 0.3초
+    private static final double VIEW_DOT_THRESHOLD = 0.94;
+
+    private static Vec3 imagePosition;
+    private static long nextTeleportTick;
+    private static int lookedAtTicks;
+    private static boolean initialized;
 
     private CapriClient() {
     }
 
-    /** 내 화면의 내 캐릭터가 칩을 꽂고 있는지 (사거리 등 클라이언트 판정에 사용) */
     public static boolean localHasChip() {
         LocalPlayer player = Minecraft.getInstance().player;
         return CapriState.has(player);
     }
 
-    /** 내 인벤토리에 카프리 칩 아이템이 있는지 (사이버덱 탭의 샤드 목록 표시용) */
     public static boolean hasChipItem(LocalPlayer player) {
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             if (player.getInventory().getItem(i).is(CapriSetup.CAPRI_CHIP.get())) {
@@ -50,20 +57,28 @@ public final class CapriClient {
         return false;
     }
 
-    /** 사이버덱이 켜져 있는 동안 칩을 꽂은 내 주변에 분홍 전기 */
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null || mc.isPaused() || !CapriState.has(player) || !CompatMod.isLoaded("chromeware")) {
+            initialized = false;
+            imagePosition = null;
+            lookedAtTicks = 0;
             return;
+        }
+        if (!initialized || imagePosition == null) {
+            teleportNearby(player);
+            initialized = true;
+        }
+        if (mc.level != null && mc.level.getGameTime() >= nextTeleportTick) {
+            teleportNearby(player);
         }
         if (CapriDeckFx.deckActive()) {
             CapriDeckFx.spawn(mc, player);
         }
     }
 
-    /** 스캐너 퀵핵 목록에서 카프리 샤드가 선택된 상태 (스캐너/HUD 믹스인이 공유) */
     public static boolean scannerSelected;
 
     private static boolean renderFailed;
@@ -76,9 +91,32 @@ public final class CapriClient {
         try {
             render(event);
         } catch (RuntimeException e) {
-            renderFailed = true; // 한 번 실패하면 끄고 게임은 계속 돌아간다
+            renderFailed = true;
             CompatMod.LOGGER.error("Capri pixel render failed, disabling it", e);
         }
+    }
+
+    private static void teleportNearby(LocalPlayer player) {
+        var random = player.getRandom();
+        double angle = random.nextDouble() * Math.PI * 2.0;
+        double radius = 1.8 + random.nextDouble() * 2.0;
+        double yOffset = 0.45 + random.nextDouble() * 1.5;
+        imagePosition = player.position().add(Math.cos(angle) * radius, yOffset, Math.sin(angle) * radius);
+        long now = player.level().getGameTime();
+        nextTeleportTick = now + 60 + random.nextInt(101); // 3–8초 사이
+        lookedAtTicks = 0;
+    }
+
+    private static void hideFromView(LocalPlayer player, Camera camera) {
+        Vec3 look = camera.getLookVector().normalize();
+        Vec3 right = look.cross(new Vec3(0, 1, 0)).normalize();
+        if (right.lengthSqr() < 1.0e-5) {
+            right = new Vec3(1, 0, 0);
+        }
+        // 카메라가 향하는 방향의 반대편으로 보내 화면 시야 밖에 숨긴다.
+        imagePosition = player.position().subtract(look.scale(2.5)).add(right.scale(1.5)).add(0, 1.0, 0);
+        nextTeleportTick = player.level().getGameTime() + 30 + player.getRandom().nextInt(61);
+        lookedAtTicks = 0;
     }
 
     private static void render(RenderLevelStageEvent event) {
@@ -87,19 +125,36 @@ public final class CapriClient {
         }
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null || mc.level == null || !CapriState.has(player)) {
+        if (player == null || mc.level == null || !CapriState.has(player) || imagePosition == null) {
             return;
         }
-        float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
-        Camera camera = event.getCamera();
-        double time = mc.level.getGameTime() + partial;
-        double angle = time * 0.045;
-        double radius = 1.7;
-        double x = Mth.lerp(partial, player.xo, player.getX()) + Math.cos(angle) * radius - camera.getPosition().x;
-        double y = Mth.lerp(partial, player.yo, player.getY()) + 0.9 + Math.sin(time * 0.08) * 0.12 - camera.getPosition().y;
-        double z = Mth.lerp(partial, player.zo, player.getZ()) + Math.sin(angle) * radius - camera.getPosition().z;
 
-        mc.getTextureManager().getTexture(TEXTURE).setFilter(false, false); // 픽셀 그대로
+        Camera camera = event.getCamera();
+        Vec3 cameraPos = camera.getPosition();
+        Vec3 toImage = imagePosition.subtract(cameraPos);
+        double distanceSqr = toImage.lengthSqr();
+
+        if (CapriState.hearts(player) < HIDE_HEARTS_THRESHOLD && distanceSqr > 1.0e-5) {
+            double facing = camera.getLookVector().normalize().dot(toImage.normalize());
+            if (facing > VIEW_DOT_THRESHOLD && distanceSqr < 144.0) {
+                lookedAtTicks++;
+                if (lookedAtTicks >= LOOK_HIDE_TICKS) {
+                    hideFromView(player, camera);
+                    return;
+                }
+            } else {
+                lookedAtTicks = 0;
+            }
+        } else {
+            lookedAtTicks = 0;
+        }
+
+        float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+        double x = imagePosition.x - cameraPos.x;
+        double y = imagePosition.y - cameraPos.y;
+        double z = imagePosition.z - cameraPos.z;
+
+        mc.getTextureManager().getTexture(TEXTURE).setFilter(false, false);
         PoseStack stack = event.getPoseStack();
         stack.pushPose();
         stack.translate(x, y, z);
