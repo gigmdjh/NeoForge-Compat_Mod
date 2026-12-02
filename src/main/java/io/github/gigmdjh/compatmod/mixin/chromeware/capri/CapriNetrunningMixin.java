@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class CapriNetrunningMixin {
     private static final int UNLIMITED = 100_000;
     /** 클라이언트 화면은 RAM 칸을 최대치만큼 그리므로, 무제한 값을 그대로 넘기면 화면이 멈춘다. 표시용으로 작은 값만 준다. */
-    private static final int CLIENT_DISPLAY = 24;
+    private static final int CLIENT_DISPLAY = 100_000;
 
     private static boolean compatmod$client(Player player) {
         return player.level().isClientSide();
