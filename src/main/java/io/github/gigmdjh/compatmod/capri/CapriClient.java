@@ -12,7 +12,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -149,7 +148,6 @@ public final class CapriClient {
             lookedAtTicks = 0;
         }
 
-        float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         double x = imagePosition.x - cameraPos.x;
         double y = imagePosition.y - cameraPos.y;
         double z = imagePosition.z - cameraPos.z;
