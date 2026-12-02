@@ -134,9 +134,11 @@ public final class MCACapitalMonarchyCommands {
             return fail(source, "군주제 거부를 취소하거나 저장하지 못했습니다. 로그를 확인하세요.");
         }
 
+        final String resolvedVillageName =
+                villageName == null || villageName.isBlank() ? "해당 수도" : villageName;
         source.sendSuccess(
                 () -> Component.literal(
-                        "'" + villageName + "'의 군주제 거부를 취소했습니다. "
+                        "'" + resolvedVillageName + "'의 군주제 거부를 취소했습니다. "
                                 + "MCA Capitals의 다음 정기 검사에서 조건이 충족되면 왕실 두루마리가 다시 발급됩니다."
                 ),
                 false
