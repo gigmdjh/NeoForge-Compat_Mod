@@ -16,7 +16,6 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import java.lang.reflect.Method;
 import java.util.Collection;
 import java.util.Comparator;
-import java.util.Set;
 import java.util.UUID;
 
 @EventBusSubscriber(modid = "compatmod")
@@ -63,8 +62,6 @@ public final class RoyalCharterCraftingHandler {
 
         UUID capitalId = findCapitalId(villageId);
         if (capitalId == null) {
-            player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
-                    "이 마을에 연결된 수도 기록이 없어 두루마리의 대상을 지정하지 못했습니다."));
             return;
         }
 
