@@ -1,0 +1,8 @@
+{
+  "color": "ffb58a55",
+  "visible": true,
+  "priority": 20,
+  "blocks": {
+    "#compatmod:create_factory_machines": 1
+  }
+}

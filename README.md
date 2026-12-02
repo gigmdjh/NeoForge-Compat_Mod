@@ -62,6 +62,14 @@ gradle wrapper      # 처음 한 번 (gradlew 생성)
 ### 한국어 번역 (`assets/<모드>/lang/ko_kr.json`)
 한국어가 없던 모드에 번역 추가: Chromeware, Cinematic Interactions, Cinematic Interactions: Create, Let It Walk, Create: Frostworks, Accessories. 나머지 모드는 jar가 있어야 추가할 수 있음.
 
+### MCA Blueprint + Create (공장 건물 자동 인식)
+MCA Blueprint가 건물을 스캔할 때 아래 Create 생산·가공 블록 중 **하나 이상**이 구조 안에 있으면 건물 유형을 `factory`(공장)로 판정합니다.
+- 가공·생산: Mechanical Press, Mechanical Mixer, Mechanical Crafter, Crushing Wheel, Millstone, Deployer, Mechanical Drill, Mechanical Saw
+- 농업·기계 작업: Mechanical Harvester, Mechanical Plough, Mechanical Roller, Mechanical Arm
+- 처리·물류: Encased Fan, Mechanical Pump, Spout, Basin, Depot, Packager, Repackager
+- MCA가 읽는 `data/compatmod/building_types/factory.json`과 `create_factory_machines` 블록 태그로 등록하며, MCA 내부 코드를 Mixin으로 변경하지 않음
+- Create가 설치되지 않은 환경에서는 해당 블록이 존재하지 않으므로 공장 판정이 발생하지 않음
+
 ### MCA Capitals 군주제 거부 취소 명령어
 MCA Capitals에서 왕실 두루마리의 **Remain Ungoverned**를 선택해 군주제를 거부한 수도의 결정을 취소합니다.
 - 현재 플레이어가 주민으로 등록된 MCA 마을에서 실행: `/capitalfounding unreject`
