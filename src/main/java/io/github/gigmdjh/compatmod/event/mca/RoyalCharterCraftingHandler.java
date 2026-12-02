@@ -1,4 +1,4 @@
-package io.github.gigmdjh.compatmod.mixin.mca;
+package io.github.gigmdjh.compatmod.event.mca;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
