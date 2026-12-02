@@ -1,25 +1,85 @@
 {
   "replace": false,
   "values": [
-    "create:mechanical_press",
-    "create:mechanical_mixer",
-    "create:mechanical_crafter",
-    "create:crushing_wheel",
-    "create:crushing_wheel_controller",
-    "create:millstone",
-    "create:deployer",
-    "create:mechanical_drill",
-    "create:mechanical_saw",
-    "create:mechanical_harvester",
-    "create:mechanical_plough",
-    "create:mechanical_roller",
-    "create:mechanical_arm",
-    "create:encased_fan",
-    "create:mechanical_pump",
-    "create:spout",
-    "create:basin",
-    "create:depot",
-    "create:packager",
-    "create:repackager"
+    {
+      "id": "create:mechanical_press",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_mixer",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_crafter",
+      "required": false
+    },
+    {
+      "id": "create:crushing_wheel",
+      "required": false
+    },
+    {
+      "id": "create:crushing_wheel_controller",
+      "required": false
+    },
+    {
+      "id": "create:millstone",
+      "required": false
+    },
+    {
+      "id": "create:deployer",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_drill",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_saw",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_harvester",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_plough",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_roller",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_arm",
+      "required": false
+    },
+    {
+      "id": "create:encased_fan",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_pump",
+      "required": false
+    },
+    {
+      "id": "create:spout",
+      "required": false
+    },
+    {
+      "id": "create:basin",
+      "required": false
+    },
+    {
+      "id": "create:depot",
+      "required": false
+    },
+    {
+      "id": "create:packager",
+      "required": false
+    },
+    {
+      "id": "create:repackager",
+      "required": false
+    }
   ]
 }
