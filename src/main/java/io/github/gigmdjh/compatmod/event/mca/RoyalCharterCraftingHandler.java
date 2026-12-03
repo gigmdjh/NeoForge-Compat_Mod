@@ -58,15 +58,19 @@ public final class RoyalCharterCraftingHandler {
             villageName = "Village #" + villageId;
         }
 
-        UUID capitalId = findCapitalId(villageId);
+        UUID capitalId = findCapitalId(level, villageId);
         if (capitalId == null) {
-            return;
+            com.mojang.logging.LogUtils.getLogger().warn(
+                    "[compatmod] Royal charter: no capital record for MCA village {} ('{}'); charter gets no CapitalId",
+                    villageId, villageName);
         }
 
         final String resolvedVillageName = villageName;
         final UUID resolvedCapitalId = capitalId;
         CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
-            tag.putString("CapitalId", resolvedCapitalId.toString());
+            if (resolvedCapitalId != null) {
+                tag.putString("CapitalId", resolvedCapitalId.toString());
+            }
             tag.putInt("VillageId", villageId);
             tag.putString("VillageName", resolvedVillageName);
             ListTag candidates = buildCandidates(level, village);
@@ -89,10 +93,19 @@ public final class RoyalCharterCraftingHandler {
         }
     }
 
-    private static UUID findCapitalId(int villageId) {
+    private static UUID findCapitalId(ServerLevel level, int villageId) {
         try {
             Class<?> manager = Class.forName("com.majesttyx.mcacapitals.capital.CapitalManager");
-            Object capital = manager.getMethod("getCapitalByVillageId", Integer.class).invoke(null, villageId);
+            Object capital = null;
+            try {
+                capital = manager.getMethod("getCapitalByVillageId", ServerLevel.class, Integer.class)
+                        .invoke(null, level, villageId);
+            } catch (NoSuchMethodException ignored) {
+                // 구버전: 레벨 없는 오버로드만 있음
+            }
+            if (capital == null) {
+                capital = manager.getMethod("getCapitalByVillageId", Integer.class).invoke(null, villageId);
+            }
             if (capital == null) {
                 return null;
             }
