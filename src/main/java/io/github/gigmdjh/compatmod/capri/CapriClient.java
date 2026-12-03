@@ -76,9 +76,6 @@ public final class CapriClient {
         if (mc.level != null && mc.level.getGameTime() >= nextTeleportTick) {
             teleportNearby(player);
         }
-        if (CapriDeckFx.deckActive()) {
-            CapriDeckFx.spawn(mc, player);
-        }
     }
 
     public static boolean scannerSelected;
