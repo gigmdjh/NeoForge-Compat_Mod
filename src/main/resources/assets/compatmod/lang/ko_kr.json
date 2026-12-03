@@ -14,7 +14,7 @@
   "tooltip.compatmod.capri_chip.requirement": "최대 사이버웨어 용량이 %s 이상이면 사용 시 소모되어 장착됩니다.",
   "tooltip.compatmod.capri_chip.warning": "그 미만이면 30초간 카프리에게 몸을 빼앗겨 사이버덱이 통제 불능으로 발사되고, 시간이 지나면 사망합니다. 칩은 소모되지 않습니다.",
   "tooltip.compatmod.capri_chip.humanity": "인간성 15% 영구 손실(꽂고 있는 동안), 퀵핵 인간성 소모 3배, 인간성 자연 회복 3배",
-  "tooltip.compatmod.capri_chip.ram": "사이버덱 RAM 증가, 상대가 강할수록 퀵핵 RAM 소모 증가",
+  "tooltip.compatmod.capri_chip.ram": "사이버덱 RAM 무제한",
   "tooltip.compatmod.capri_chip.upload": "업로드 시간 대폭 감소",
   "tooltip.compatmod.capri_chip.range": "퀵핵 사거리 대폭 증가",
   "tooltip.compatmod.capri_chip.remove": "사이버덱 탭에서 눌러서 뽑습니다.",
