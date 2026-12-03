@@ -54,7 +54,8 @@ public final class RoyalCharterCraftingHandler {
 
         String villageName = invokeString(village, "getName");
         if (villageName == null || villageName.isBlank()) {
-            villageName = "Unknown Village";
+            // 이름 없는 MCA 마을: 칙허장 화면이 "알 수 없는 마을"로 표시하지 않도록 번호로 구분한다.
+            villageName = "Village #" + villageId;
         }
 
         UUID capitalId = findCapitalId(villageId);
