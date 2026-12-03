@@ -30,6 +30,7 @@ public final class MCACapitalMonarchyCommands {
             "com.majesttyx.mcacapitals.capital.CapitalChronicleService";
 
     private static final String[] VILLAGE_MANAGERS = {
+            "net.conczin.mca.server.world.data.VillageManager",
             "net.mca.server.world.data.VillageManager",
             "forge.net.mca.server.world.data.VillageManager",
             "fabric.net.mca.server.world.data.VillageManager",
@@ -97,7 +98,7 @@ public final class MCACapitalMonarchyCommands {
                 return fail(source, "플레이어는 MCA 마을 안에서 실행하거나 Capital UUID를 지정해야 합니다.");
             }
 
-            VillageInfo village = findVillageForPlayer(level, player.getUUID());
+            VillageInfo village = findVillageForPlayer(level, player);
             if (village == null) {
                 return fail(source, "현재 플레이어가 속한 MCA 마을을 찾을 수 없습니다. Capital UUID를 지정해 보세요.");
             }
@@ -168,23 +169,17 @@ public final class MCACapitalMonarchyCommands {
         }
     }
 
-    private static VillageInfo findVillageForPlayer(ServerLevel level, UUID playerId) {
+    private static VillageInfo findVillageForPlayer(ServerLevel level, ServerPlayer player) {
         for (String className : VILLAGE_MANAGERS) {
             try {
                 Class<?> managerClass = Class.forName(className);
                 Object manager = managerClass.getMethod("get", ServerLevel.class).invoke(null, level);
-                if (!(manager instanceof Iterable<?> villages)) {
-                    continue;
-                }
-
-                for (Object village : villages) {
-                    Object residents = invoke(village, "getResidentsUUIDs");
-                    if (residents instanceof Collection<?> collection && collection.contains(playerId)) {
-                        Integer id = asInteger(invoke(village, "getId"));
-                        if (id != null) {
-                            return new VillageInfo(id, asString(invoke(village, "getName")));
-                        }
-                    }
+                Object result = managerClass.getMethod("findNearestVillage", net.minecraft.world.entity.Entity.class)
+                        .invoke(manager, player);
+                Object village = result instanceof java.util.Optional<?> optional ? optional.orElse(null) : result;
+                Integer id = village == null ? null : asInteger(invoke(village, "getId"));
+                if (id != null) {
+                    return new VillageInfo(id, asString(invoke(village, "getName")));
                 }
             } catch (ReflectiveOperationException | LinkageError ignored) {
             }
