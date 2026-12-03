@@ -65,8 +65,15 @@ public final class CapriClient {
             initialized = false;
             imagePosition = null;
             lookedAtTicks = 0;
+            deckWasActive = false;
             return;
         }
+        // 사이버덱을 켠 순간에만 분홍 전기 이펙트를 한 번 재생한다 (지속 이펙트는 화면 노이즈를 만든다)
+        boolean deckActive = com.chromeware.client.netrunning.Scanner.active();
+        if (deckActive && !deckWasActive) {
+            CapriEffects.deckOn(player);
+        }
+        deckWasActive = deckActive;
         // 시선 시간은 프레임이 아니라 틱마다 센다 (LOOK_HIDE_TICKS = 0.3초)
         lookedAtTicks = lookingNow ? lookedAtTicks + 1 : 0;
         if (!initialized || imagePosition == null) {
@@ -77,6 +84,8 @@ public final class CapriClient {
             teleportNearby(player);
         }
     }
+
+    private static boolean deckWasActive;
 
     public static boolean scannerSelected;
 

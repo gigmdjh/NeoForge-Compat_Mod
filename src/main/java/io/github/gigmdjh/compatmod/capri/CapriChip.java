@@ -41,7 +41,6 @@ public class CapriChip extends Item {
         tooltip.add(Component.translatable("tooltip.compatmod.capri_chip.ram"));
         tooltip.add(Component.translatable("tooltip.compatmod.capri_chip.upload"));
         tooltip.add(Component.translatable("tooltip.compatmod.capri_chip.range"));
-        tooltip.add(Component.translatable("tooltip.compatmod.capri_chip.bond"));
         tooltip.add(Component.translatable("tooltip.compatmod.capri_chip.slot"));
         tooltip.add(Component.translatable("tooltip.compatmod.capri_chip.remove"));
         tooltip.add(Component.translatable("tooltip.compatmod.capri_chip.talk"));

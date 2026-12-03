@@ -40,6 +40,17 @@ public final class CapriEffects {
         }
     }
 
+    /** 사이버덱을 켤 때 로컬에서 한 번만 재생하는 전기 이펙트 */
+    public static void deckOn(net.minecraft.world.entity.player.Player player) {
+        try {
+            com.chromeware.netrunning.HackFx.receiver.accept(new com.chromeware.netrunning.HackFx.Fx(
+                    com.chromeware.netrunning.HackFx.LAND,
+                    com.chromeware.netrunning.Quickhack.SHORT_CIRCUIT.ordinal(),
+                    player.getId(), player.getId(), 12));
+        } catch (RuntimeException | LinkageError ignored) {
+        }
+    }
+
     /** 대화할 때 카프리 주변에 짧은 전기 아크 입자를 표시한다. */
     public static void arcs(ServerLevel level, Vec3 center, int count) {
         int particles = Math.max(1, Math.min(count, 8));
