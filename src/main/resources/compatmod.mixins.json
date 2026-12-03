@@ -19,6 +19,7 @@
     "chromeware.thirst.GunThirstMixin",
     "chromeware.thirst.RestoreHungerThirstMixin",
     "chromeware.LegSlotsMixin",
+    "chromeware.HostileKillHumanityMixin",
     "chromeware.capri.CapriNetrunningMixin",
     "chromeware.capri.CapriHumanityMixin"
   ],

@@ -62,6 +62,9 @@ gradle wrapper      # 처음 한 번 (gradlew 생성)
 ### 한국어 번역 (`assets/<모드>/lang/ko_kr.json`)
 한국어가 없던 모드에 번역 추가: Chromeware, Cinematic Interactions, Cinematic Interactions: Create, Let It Walk, Create: Frostworks, Accessories. 나머지 모드는 jar가 있어야 추가할 수 있음.
 
+### Chromeware 인간성: 적대적 몹 처치
+죽임으로 인한 인간성 감소는 친화적 생물(동물, 주민, 플레이어 등)에만 적용됩니다. 적대적 몹(`Enemy`이거나 플레이어를 노리는 몹)을 죽여도 인간성이 줄지 않습니다. 애완동물 사망 같은 다른 감소는 그대로입니다 (`HostileKillHumanityMixin`).
+
 ### MCA Blueprint + Create (공장 건물 자동 인식)
 MCA Blueprint가 건물을 스캔할 때 아래 Create 생산·가공 블록 중 **하나 이상**이 구조 안에 있으면 건물 유형을 `factory`(공장)로 판정합니다. 지도와 카탈로그 아이콘은 Create의 Mechanical Press(압착기) 아이템을 사용하며, 필요 블록 표시는 `Create 기계`로 한국어 현지화합니다.
 - 가공·생산: Mechanical Press, Mechanical Mixer, Mechanical Crafter, Crushing Wheel, Millstone, Deployer, Mechanical Drill, Mechanical Saw
