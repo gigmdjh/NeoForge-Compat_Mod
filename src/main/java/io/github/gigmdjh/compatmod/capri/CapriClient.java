@@ -34,6 +34,7 @@ public final class CapriClient {
     private static final int LOOK_HIDE_TICKS = 6; // 0.3초
     private static final double VIEW_DOT_THRESHOLD = 0.94;
 
+    private static boolean lookingNow;
     private static Vec3 imagePosition;
     private static long nextTeleportTick;
     private static int lookedAtTicks;
@@ -66,6 +67,8 @@ public final class CapriClient {
             lookedAtTicks = 0;
             return;
         }
+        // 시선 시간은 프레임이 아니라 틱마다 센다 (LOOK_HIDE_TICKS = 0.3초)
+        lookedAtTicks = lookingNow ? lookedAtTicks + 1 : 0;
         if (!initialized || imagePosition == null) {
             teleportNearby(player);
             initialized = true;
@@ -138,17 +141,13 @@ public final class CapriClient {
             var cameraLook = camera.getLookVector();
             Vec3 look = new Vec3(cameraLook.x(), cameraLook.y(), cameraLook.z()).normalize();
             double facing = look.dot(toImage.normalize());
-            if (facing > VIEW_DOT_THRESHOLD && distanceSqr < 144.0) {
-                lookedAtTicks++;
-                if (lookedAtTicks >= LOOK_HIDE_TICKS) {
-                    hideFromView(player, camera);
-                    return;
-                }
-            } else {
-                lookedAtTicks = 0;
+            lookingNow = facing > VIEW_DOT_THRESHOLD && distanceSqr < 144.0;
+            if (lookingNow && lookedAtTicks >= LOOK_HIDE_TICKS) {
+                hideFromView(player, camera);
+                return;
             }
         } else {
-            lookedAtTicks = 0;
+            lookingNow = false;
         }
 
         double x = imagePosition.x - cameraPos.x;

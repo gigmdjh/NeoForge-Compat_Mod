@@ -1,4 +1,6 @@
 {
   "buildingType.factory": "Factory",
-  "tag.block.compatmod.create_factory_machines": "Create production machinery"
+  "tag.block.compatmod.create_factory_machines": "Create production machinery",
+  "message.compatmod.royal_charter.no_village": "You must be near an MCA village to craft a Royal Charter.",
+  "message.compatmod.royal_charter.bound": "The Royal Charter now targets the village '%s'."
 }

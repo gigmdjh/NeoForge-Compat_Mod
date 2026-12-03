@@ -16,17 +16,14 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import java.lang.reflect.Method;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Stream;
 
 @EventBusSubscriber(modid = "compatmod")
 public final class RoyalCharterCraftingHandler {
     private static final String CHARTER_ID = "mcacapitals:royal_charter";
-    private static final String[] VILLAGE_MANAGERS = {
-            "net.mca.server.world.data.VillageManager",
-            "forge.net.mca.server.world.data.VillageManager",
-            "fabric.net.mca.server.world.data.VillageManager",
-            "quilt.net.mca.server.world.data.VillageManager"
-    };
+    private static final String VILLAGE_MANAGER = "net.conczin.mca.server.world.data.VillageManager";
 
     private RoyalCharterCraftingHandler() {
     }
@@ -43,10 +40,10 @@ public final class RoyalCharterCraftingHandler {
         }
 
         ServerLevel level = player.serverLevel();
-        Object village = findVillageForPlayer(level, player.getUUID());
+        Object village = findVillageForPlayer(level, player);
         if (village == null) {
-            player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
-                    "왕실 두루마리를 제작하려면 MCA 마을 안에 있어야 합니다."));
+            player.sendSystemMessage(net.minecraft.network.chat.Component.translatable(
+                    "message.compatmod.royal_charter.no_village"));
             return;
         }
 
@@ -75,29 +72,20 @@ public final class RoyalCharterCraftingHandler {
             tag.put("Candidates", candidates);
         });
 
-        player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
-                "왕실 두루마리의 대상이 마을 '" + villageName + "'로 지정되었습니다."));
+        player.sendSystemMessage(net.minecraft.network.chat.Component.translatable(
+                "message.compatmod.royal_charter.bound", villageName));
     }
 
-    private static Object findVillageForPlayer(ServerLevel level, UUID playerId) {
-        for (String className : VILLAGE_MANAGERS) {
-            try {
-                Class<?> managerClass = Class.forName(className);
-                Method get = managerClass.getMethod("get", ServerLevel.class);
-                Object manager = get.invoke(null, level);
-                if (!(manager instanceof Iterable<?> villages)) {
-                    continue;
-                }
-                for (Object village : villages) {
-                    Object residents = invoke(village, "getResidentsUUIDs");
-                    if (residents instanceof Collection<?> collection && collection.contains(playerId)) {
-                        return village;
-                    }
-                }
-            } catch (ReflectiveOperationException | LinkageError ignored) {
-            }
+    /** 플레이어와 가장 가까운 MCA 마을 (MCA의 VillageManager.findNearestVillage(Entity)) */
+    private static Object findVillageForPlayer(ServerLevel level, ServerPlayer player) {
+        try {
+            Class<?> managerClass = Class.forName(VILLAGE_MANAGER);
+            Object manager = managerClass.getMethod("get", ServerLevel.class).invoke(null, level);
+            Object result = managerClass.getMethod("findNearestVillage", Entity.class).invoke(manager, player);
+            return result instanceof Optional<?> optional ? optional.orElse(null) : null;
+        } catch (ReflectiveOperationException | LinkageError ignored) {
+            return null;
         }
-        return null;
     }
 
     private static UUID findCapitalId(int villageId) {
@@ -117,11 +105,16 @@ public final class RoyalCharterCraftingHandler {
     private static ListTag buildCandidates(ServerLevel level, Object village) {
         ListTag candidates = new ListTag();
         Object residents = invoke(village, "getResidentsUUIDs");
-        if (!(residents instanceof Collection<?> collection)) {
+        Stream<?> stream;
+        if (residents instanceof Stream<?> s) {
+            stream = s;
+        } else if (residents instanceof Collection<?> collection) {
+            stream = collection.stream();
+        } else {
             return candidates;
         }
 
-        collection.stream()
+        stream
                 .filter(UUID.class::isInstance)
                 .map(UUID.class::cast)
                 .sorted(Comparator.comparing(UUID::toString))

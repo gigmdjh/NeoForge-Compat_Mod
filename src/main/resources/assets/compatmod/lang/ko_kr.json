@@ -1,4 +1,6 @@
 {
   "buildingType.factory": "공장",
-  "tag.block.compatmod.create_factory_machines": "Create 기계"
+  "tag.block.compatmod.create_factory_machines": "Create 기계",
+  "message.compatmod.royal_charter.no_village": "왕실 두루마리를 제작하려면 MCA 마을 근처에 있어야 합니다.",
+  "message.compatmod.royal_charter.bound": "왕실 두루마리의 대상이 마을 '%s'(으)로 지정되었습니다."
 }
