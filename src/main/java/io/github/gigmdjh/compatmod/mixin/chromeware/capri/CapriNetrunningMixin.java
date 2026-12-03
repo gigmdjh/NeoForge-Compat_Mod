@@ -13,17 +13,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** 카프리 칩: 사이버덱 RAM 무제한, 업로드 속도 대폭 감소(시간 1/4), 서버 쪽 사거리 4배(32 -> 128칸) */
+/** 카프리 칩: 사이버덱 RAM 넉넉(상대가 강할수록 소모 증가), 업로드 속도 대폭 감소(시간 1/4), 서버 쪽 사거리 4배(32 -> 128칸) */
 @Pseudo
 @Mixin(targets = "com.chromeware.netrunning.Netrunning", remap = false)
 public abstract class CapriNetrunningMixin {
-    private static final int UNLIMITED = 100_000;
-    /** 클라이언트 화면은 RAM 칸을 최대치만큼 그리므로, 무제한 값을 그대로 넘기면 화면이 멈춘다. 표시용으로 작은 값만 준다. */
-    private static final int CLIENT_DISPLAY = 60;
-
-    private static boolean compatmod$client(Player player) {
-        return player.level().isClientSide();
-    }
+    /** 클라이언트 화면은 RAM 칸을 최대치만큼 그리므로 너무 큰 값은 줄 수 없다. */
+    private static final int CAPRI_RAM = 60;
 
     /** 칩이 프로그램 슬롯 하나를 차지하므로, 칩을 꽂은 동안은 프로그램을 슬롯-1개까지만 설치할 수 있다. */
     @Inject(method = "installProgram", at = @At("HEAD"), cancellable = true, remap = false)
@@ -36,22 +31,28 @@ public abstract class CapriNetrunningMixin {
         }
     }
 
+    /** 카프리 칩의 RAM 용량. 평소보다 넉넉하지만 무제한은 아니다 (소모량은 상대가 강할수록 커진다). */
     @ModifyReturnValue(method = "maximum", at = @At("RETURN"), remap = false)
     private static int compatmod$maxRam(int original, Player player) {
-        return CapriState.has(player) ? (compatmod$client(player) ? CLIENT_DISPLAY : UNLIMITED) : original;
+        return CapriState.has(player) ? Math.max(original, CAPRI_RAM) : original;
     }
 
-    @ModifyReturnValue(method = "available", at = @At("RETURN"), remap = false)
-    private static double compatmod$availableRam(double original, Player player) {
-        return CapriState.has(player) ? (double) (compatmod$client(player) ? CLIENT_DISPLAY : UNLIMITED) : original;
-    }
-
-    /** RAM을 쓰지 않고 항상 성공한다. */
-    @Inject(method = "spend", at = @At("HEAD"), cancellable = true, remap = false)
-    private static void compatmod$freeSpend(Player player, double amount, CallbackInfoReturnable<Boolean> cir) {
-        if (CapriState.has(player)) {
-            cir.setReturnValue(true);
+    /**
+     * 퀵핵 RAM 소모량을 대상의 강함(최대 체력)에 비례해 키운다. 1.0배(약한 대상) ~ 4배.
+     * 플레이어/대상은 cast의 인자(정적 메서드 0, 1번)에서 받는다.
+     */
+    @ModifyExpressionValue(method = "cast",
+            at = @At(value = "INVOKE",
+                    target = "Lcom/chromeware/netrunning/Netrunning;cost(ILnet/minecraft/world/entity/Entity;Lcom/chromeware/netrunning/Quickhack;)I"),
+            remap = false, require = 0)
+    private static int compatmod$strengthCost(int original,
+                                              @Local(argsOnly = true, index = 0) Player player,
+                                              @Local(argsOnly = true, index = 1) net.minecraft.world.entity.Entity target) {
+        if (!CapriState.has(player) || !(target instanceof net.minecraft.world.entity.LivingEntity living)) {
+            return original;
         }
+        double factor = Math.min(4.0, 1.0 + living.getMaxHealth() / 40.0);
+        return (int) Math.ceil(original * factor);
     }
 
     @ModifyReturnValue(method = "uploadTicks", at = @At("RETURN"), remap = false)

@@ -114,7 +114,8 @@ public abstract class CapriDeckPageMixin {
         int y = TOP + row * ROW;
         boolean hover = compatmod$hit(mx, my, x, row);
         // box/edge는 Catnip 타입(Couple, Color)을 쓰므로 컴파일 클래스패스에 없다. Catnip 타입이 없는 panel로 그린다.
-        ui.panel(graphics, x, y, WIDTH, HEIGHT);
+        // panel은 테두리가 안쪽 기준 2px 바깥으로 나오므로, 다른 샤드 줄(170x16)과 같은 크기가 되도록 2px씩 줄여 그린다.
+        ui.panel(graphics, x + 2, y + 2, WIDTH - 4, HEIGHT - 4);
         if (hover) {
             graphics.fill(x + 1, y + 1, x + WIDTH - 1, y + HEIGHT - 1, 0x30FFFFFF);
         }

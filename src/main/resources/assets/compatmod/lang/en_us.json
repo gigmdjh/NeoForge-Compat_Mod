@@ -14,7 +14,7 @@
   "tooltip.compatmod.capri_chip.requirement": "Consumed on use when max cyberware capacity is %s or more.",
   "tooltip.compatmod.capri_chip.warning": "Below that, Capri takes over your body for 30 seconds and the Cyberdeck fires quickhacks out of control, then you die. The chip is not consumed.",
   "tooltip.compatmod.capri_chip.humanity": "-15% Humanity (permanent while installed), quickhack Humanity loss x3, natural Humanity recovery x3",
-  "tooltip.compatmod.capri_chip.ram": "Cyberdeck RAM becomes unlimited.",
+  "tooltip.compatmod.capri_chip.ram": "More Cyberdeck RAM, but quickhack RAM cost grows with how strong the target is.",
   "tooltip.compatmod.capri_chip.upload": "Greatly reduced upload time.",
   "tooltip.compatmod.capri_chip.range": "Greatly increased quickhack range.",
   "tooltip.compatmod.capri_chip.remove": "Click it on the Cyberdeck page to pull it out.",

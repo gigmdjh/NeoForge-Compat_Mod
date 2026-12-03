@@ -31,6 +31,18 @@ public abstract class CapriScannerSelectMixin {
     @Shadow
     public static native int selectedIndex();
 
+    @Shadow
+    private static native void sound(net.minecraft.sounds.SoundEvent event, float pitch, float volume);
+
+    /** Chromeware가 프로그램을 스크롤할 때 내는 소리와 같다 (Create의 SCROLL_VALUE, 목록 끝으로 갈수록 음이 높아진다). */
+    private static void compatmod$scrollSound(int index, int count) {
+        try {
+            float pitch = 1.15f + 0.35f * index / Math.max(1, count - 1);
+            sound(com.simibubi.create.AllSoundEvents.SCROLL_VALUE.getMainEvent(), pitch, 0.25f);
+        } catch (RuntimeException | LinkageError ignored) {
+        }
+    }
+
     @Inject(method = "scroll", at = @At("HEAD"), cancellable = true, remap = false)
     private static void compatmod$scroll(InputEvent.MouseScrollingEvent event, CallbackInfo ci) {
         Minecraft mc = Minecraft.getInstance();
@@ -47,11 +59,13 @@ public abstract class CapriScannerSelectMixin {
             event.setCanceled(true);
             if (dir < 0) {
                 CapriClient.scannerSelected = false;
+                compatmod$scrollSound(Math.max(0, n - 1), n + 1);
             }
             ci.cancel();
         } else if (dir > 0 && (n == 0 || selectedIndex() == n - 1)) {
             event.setCanceled(true);
             CapriClient.scannerSelected = true;
+            compatmod$scrollSound(n, n + 1);
             ci.cancel();
         }
     }
