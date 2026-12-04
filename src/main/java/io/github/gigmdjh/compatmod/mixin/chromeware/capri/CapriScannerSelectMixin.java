@@ -5,6 +5,7 @@ import io.github.gigmdjh.compatmod.capri.CapriChatScreen;
 import io.github.gigmdjh.compatmod.capri.CapriClient;
 import io.github.gigmdjh.compatmod.capri.CapriState;
 import net.minecraft.client.Minecraft;
+import net.minecraft.sounds.SoundEvents;
 import net.neoforged.neoforge.client.event.InputEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -34,11 +35,11 @@ public abstract class CapriScannerSelectMixin {
     @Shadow
     private static native void sound(net.minecraft.sounds.SoundEvent event, float pitch, float volume);
 
-    /** Chromeware가 프로그램을 스크롤할 때 내는 소리와 같다 (Create의 SCROLL_VALUE, 목록 끝으로 갈수록 음이 높아진다). */
+    /** Create에 대한 컴파일 의존성을 만들지 않도록 바닐라 UI 선택음을 재사용한다. */
     private static void compatmod$scrollSound(int index, int count) {
         try {
             float pitch = 1.15f + 0.35f * index / Math.max(1, count - 1);
-            sound(com.simibubi.create.AllSoundEvents.SCROLL_VALUE.getMainEvent(), pitch, 0.25f);
+            sound(SoundEvents.UI_BUTTON_CLICK.value(), pitch, 0.25f);
         } catch (RuntimeException | LinkageError ignored) {
         }
     }
